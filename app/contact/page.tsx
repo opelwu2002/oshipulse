@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { useSiteSettings } from "@/lib/siteSettings";
 import {
   Mail,
   Send,
@@ -16,6 +17,7 @@ import {
 
 export default function ContactPage() {
   const { addContactMessage } = useAppStore();
+  const siteSettings = useSiteSettings();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -68,7 +70,7 @@ export default function ContactPage() {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-cyber-violet text-xs font-black">
           <Mail className="w-3.5 h-3.5" />
-          <span>宇沛實業 (UPAY Corp.) 官方直通車</span>
+          <span>{siteSettings.company_name} 官方直通車</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900">
           聯絡我們與合作諮詢 (Contact & Business)
@@ -89,14 +91,14 @@ export default function ContactPage() {
           <div className="space-y-4 text-xs text-slate-600">
             <div>
               <div className="text-slate-400 font-bold mb-1">營運法人</div>
-              <div className="font-bold text-slate-900">宇沛實業股份有限公司</div>
+              <div className="font-bold text-slate-900">{siteSettings.company_name}</div>
             </div>
 
             <div>
               <div className="text-slate-400 font-bold mb-1">營業地址</div>
               <div className="flex items-start gap-1.5 font-medium text-slate-800">
                 <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                <span>台北市松山區敦化北路207號9樓之6</span>
+                <span>{siteSettings.address}</span>
               </div>
             </div>
 
@@ -104,7 +106,7 @@ export default function ContactPage() {
               <div className="text-slate-400 font-bold mb-1">專屬客服專線</div>
               <div className="flex items-center gap-1.5 font-medium text-slate-800">
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>+886 0911-027-688</span>
+                <span>{siteSettings.phone}</span>
               </div>
             </div>
 
@@ -112,7 +114,9 @@ export default function ContactPage() {
               <div className="text-slate-400 font-bold mb-1">官方直聯信箱</div>
               <div className="flex items-center gap-1.5 font-medium text-cyber-violet">
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>opelwu2002@gmail.com</span>
+                <a href={`mailto:${siteSettings.email}`} className="hover:underline">
+                  {siteSettings.email}
+                </a>
               </div>
             </div>
           </div>
@@ -131,7 +135,7 @@ export default function ContactPage() {
               </div>
               <h3 className="text-xl font-black text-slate-900">訊息已成功入庫並寄達！</h3>
               <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                您的諮詢案已正式寫入 Supabase 系統資料庫，並同步通知 <strong>opelwu2002@gmail.com</strong>。管理團隊已在管理後台「粉絲諮詢」收悉，將儘速透過電子郵件與您聯繫！
+                您的諮詢案已正式寫入 Supabase 系統資料庫，並同步通知 <strong>{siteSettings.email}</strong>。管理團隊已在管理後台「粉絲諮詢」收悉，將儘速透過電子郵件與您聯繫！
               </p>
               <button
                 onClick={() => {

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useAppStore } from "@/lib/store";
+import { useSiteSettings } from "@/lib/siteSettings";
 import {
   Flame,
   Mail,
@@ -15,6 +16,7 @@ import {
 
 export default function Footer() {
   const { openDonateModal } = useAppStore();
+  const siteSettings = useSiteSettings();
 
   return (
     <footer className="w-full bg-slate-50 border-t border-slate-200/80 pt-12 pb-24 sm:pb-12 text-slate-600">
@@ -51,23 +53,23 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li className="font-bold text-slate-800">
-                宇沛實業股份有限公司 (UPAY Corp.)
+                {siteSettings.company_name}
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                <span>台北市松山區敦化北路207號9樓之6</span>
+                <span>{siteSettings.address}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>+886 0911-027-688</span>
+                <span>{siteSettings.phone}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                 <a
-                  href="mailto:opelwu2002@gmail.com"
+                  href={`mailto:${siteSettings.email}`}
                   className="text-cyber-violet hover:underline"
                 >
-                  opelwu2002@gmail.com
+                  {siteSettings.email}
                 </a>
               </li>
             </ul>
@@ -115,7 +117,7 @@ export default function Footer() {
 
         {/* 底層版權宣告 */}
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 UPAY Corp. All Rights Reserved. 宇沛實業股份有限公司版權所有</p>
+          <p>© 2026 {siteSettings.company_name} All Rights Reserved. 版權所有</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />

@@ -347,3 +347,58 @@ VALUES
   ('14:24:19', 'auto_voter_tw', '45.134.20.11', '荷蘭 (代理)', 'FP-0021', 'Warning', '海外匿名 VPN 節點跳躍', false),
   ('14:18:32', 'spammer_cluster_a', '103.246.10.5', '東歐 (殭屍網)', 'FP-3390', 'Danger', '跨國無頭瀏覽器指紋偽裝', true)
 ON CONFLICT DO NOTHING;
+
+-- ------------------------------------------------------------------------------
+-- 8. 營運法人與平台全域設定 (site_settings)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  id TEXT PRIMARY KEY DEFAULT 'default',
+  company_name TEXT NOT NULL DEFAULT '宇沛實業股份有限公司 (UPAY Corp.)',
+  address TEXT NOT NULL DEFAULT '台北市松山區敦化北路207號9樓之6',
+  phone TEXT NOT NULL DEFAULT '+886 0911-027-688',
+  email TEXT NOT NULL DEFAULT 'opelwu2002@gmail.com',
+  bank_info TEXT NOT NULL DEFAULT '華南銀行民生分行 (008) · 戶名：宇沛實業股份有限公司',
+  updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+-- 明確授予資料庫存取權限 (避免 permission denied 錯誤)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON public.site_settings TO anon;
+GRANT ALL ON public.site_settings TO authenticated, service_role;
+
+-- 啟用 Row Level Security (RLS) 與存取策略
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can read site settings" ON public.site_settings;
+CREATE POLICY "Public can read site settings"
+  ON public.site_settings
+  FOR SELECT
+  TO anon, authenticated, service_role
+  USING (true);
+
+DROP POLICY IF EXISTS "Authenticated admins can insert site settings" ON public.site_settings;
+CREATE POLICY "Authenticated admins can insert site settings"
+  ON public.site_settings
+  FOR INSERT
+  TO authenticated, service_role
+  WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Authenticated admins can update site settings" ON public.site_settings;
+CREATE POLICY "Authenticated admins can update site settings"
+  ON public.site_settings
+  FOR UPDATE
+  TO authenticated, service_role
+  USING (true)
+  WITH CHECK (true);
+
+-- 插入預設營運法人資訊（若尚無紀錄）
+INSERT INTO public.site_settings (id, company_name, address, phone, email, bank_info)
+VALUES (
+  'default',
+  '宇沛實業股份有限公司 (UPAY Corp.)',
+  '台北市松山區敦化北路207號9樓之6',
+  '+886 0911-027-688',
+  'opelwu2002@gmail.com',
+  '華南銀行民生分行 (008) · 戶名：宇沛實業股份有限公司'
+)
+ON CONFLICT (id) DO NOTHING;

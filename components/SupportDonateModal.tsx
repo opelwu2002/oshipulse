@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { useSiteSettings } from "@/lib/siteSettings";
 import { X, Copy, Check, HeartHandshake, ShieldCheck, Zap } from "lucide-react";
 
 export default function SupportDonateModal() {
   const { isDonateModalOpen, closeDonateModal } = useAppStore();
+  const siteSettings = useSiteSettings();
   const [copied, setCopied] = useState(false);
 
   if (!isDonateModalOpen) return null;
@@ -45,14 +47,14 @@ export default function SupportDonateModal() {
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 space-y-3 relative overflow-hidden">
           <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-cyber-violet/5 rounded-full blur-xl pointer-events-none" />
 
-          <div className="flex justify-between items-center text-xs text-slate-500">
-            <span>受款銀行機構</span>
-            <span className="font-semibold text-slate-800">華南銀行 民生分行 (銀行代碼：008)</span>
+          <div className="flex justify-between items-start gap-3 text-xs text-slate-500">
+            <span className="shrink-0">受款銀行資訊</span>
+            <span className="font-semibold text-slate-800 text-right">{siteSettings.bank_info}</span>
           </div>
 
           <div className="flex justify-between items-center text-xs text-slate-500">
-            <span>戶名</span>
-            <span className="font-semibold text-slate-800">宇沛實業股份有限公司</span>
+            <span>營運法人</span>
+            <span className="font-semibold text-slate-800">{siteSettings.company_name}</span>
           </div>
 
           <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between">

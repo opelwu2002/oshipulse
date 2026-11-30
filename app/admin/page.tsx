@@ -31,13 +31,18 @@ import {
   Copy,
   Info,
   Image as ImageIcon,
+  Building2,
+  Phone,
+  Save,
+  Landmark,
 } from 'lucide-react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { DEFAULT_SITE_SETTINGS, updateCachedSiteSettings } from '@/lib/siteSettings'
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<
-    'events' | 'idols' | 'battles' | 'pledges' | 'collabs' | 'store' | 'messages' | 'members'
+    'events' | 'idols' | 'battles' | 'pledges' | 'collabs' | 'store' | 'messages' | 'members' | 'settings'
   >('events')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
@@ -120,6 +125,20 @@ export default function AdminPage() {
   const [members, setMembers] = useState<any[]>([])
   const [editingMember, setEditingMember] = useState<any>(null)
 
+  // ==========================================
+  // 8. settings (營運法人與平台資訊設定)
+  // ==========================================
+  const [siteSettingsForm, setSiteSettingsForm] = useState({
+    company_name: DEFAULT_SITE_SETTINGS.company_name,
+    address: DEFAULT_SITE_SETTINGS.address,
+    phone: DEFAULT_SITE_SETTINGS.phone,
+    email: DEFAULT_SITE_SETTINGS.email,
+    bank_info: DEFAULT_SITE_SETTINGS.bank_info,
+    updated_at: '',
+  })
+  const [isSavingSiteSettings, setIsSavingSiteSettings] = useState(false)
+  const [isLoadingSiteSettings, setIsLoadingSiteSettings] = useState(false)
+
   // ------------------------------------------
   // 初始化載入：依據 activeTab 載入真實 API 資料
   // ------------------------------------------
@@ -142,6 +161,7 @@ export default function AdminPage() {
     }
     if (activeTab === 'messages') fetchMessages()
     if (activeTab === 'members') fetchMembers()
+    if (activeTab === 'settings') fetchSiteSettingsAdmin()
   }, [activeTab])
 
   // --- 活動時間格式化輔助函數 ---
@@ -1496,6 +1516,102 @@ export default function AdminPage() {
     }
   }
 
+  // ==========================================
+  // 8. 營運法人與平台資訊設定 (site_settings) 邏輯
+  // ==========================================
+  async function fetchSiteSettingsAdmin() {
+    setIsLoadingSiteSettings(true)
+    try {
+      const res = await fetch(`/api/site-settings?t=${Date.now()}`, { cache: 'no-store' })
+      const json = await res.json()
+      if (json.tableMissing) {
+        setTableMissingWarning('site_settings')
+      }
+      if (json.settings) {
+        setSiteSettingsForm({
+          company_name: json.settings.company_name || DEFAULT_SITE_SETTINGS.company_name,
+          address: json.settings.address || DEFAULT_SITE_SETTINGS.address,
+          phone: json.settings.phone || DEFAULT_SITE_SETTINGS.phone,
+          email: json.settings.email || DEFAULT_SITE_SETTINGS.email,
+          bank_info: json.settings.bank_info || DEFAULT_SITE_SETTINGS.bank_info,
+          updated_at: json.settings.updated_at || '',
+        })
+      }
+    } catch (err) {
+      console.error('載入營運法人設定失敗:', err)
+    } finally {
+      setIsLoadingSiteSettings(false)
+    }
+  }
+
+  async function handleSaveSiteSettings(e: React.FormEvent) {
+    e.preventDefault()
+    if (!siteSettingsForm.company_name.trim()) {
+      alert('請填寫營運法人名稱')
+      return
+    }
+
+    setIsSavingSiteSettings(true)
+    try {
+      const payload = {
+        id: 'default',
+        company_name: siteSettingsForm.company_name.trim(),
+        address: siteSettingsForm.address.trim(),
+        phone: siteSettingsForm.phone.trim(),
+        email: siteSettingsForm.email.trim(),
+        bank_info: siteSettingsForm.bank_info.trim(),
+      }
+
+      const res = await fetch('/api/site-settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const json = await res.json()
+
+      if (res.ok && json.success) {
+        const saved = json.settings || payload
+        setSiteSettingsForm({
+          company_name: saved.company_name || payload.company_name,
+          address: saved.address || payload.address,
+          phone: saved.phone || payload.phone,
+          email: saved.email || payload.email,
+          bank_info: saved.bank_info || payload.bank_info,
+          updated_at: saved.updated_at || new Date().toISOString(),
+        })
+        updateCachedSiteSettings(saved)
+        setTableMissingWarning(null)
+        setMessage('✅ 營運法人與平台資訊已成功寫入 Supabase，全站頁尾、聯絡頁面與首頁贊助資訊已即時同步！')
+      } else {
+        // 備援嘗試透過 Supabase 用戶端直連 upsert
+        const { data: directData, error: directErr } = await supabase
+          .from('site_settings')
+          .upsert({ ...payload, updated_at: new Date().toISOString() }, { onConflict: 'id' })
+          .select()
+          .single()
+
+        if (!directErr && directData) {
+          setSiteSettingsForm({
+            company_name: directData.company_name,
+            address: directData.address,
+            phone: directData.phone,
+            email: directData.email,
+            bank_info: directData.bank_info,
+            updated_at: directData.updated_at || new Date().toISOString(),
+          })
+          updateCachedSiteSettings(directData)
+          setMessage('✅ 營運法人與平台資訊已成功寫入 Supabase！')
+        } else {
+          alert(json.message || directErr?.message || '儲存失敗，請確認 Supabase 是否已執行 site_settings 建表 SQL')
+        }
+      }
+    } catch (err: any) {
+      alert(`儲存發生錯誤：${err?.message || '未知錯誤'}`)
+    } finally {
+      setIsSavingSiteSettings(false)
+    }
+  }
+
   const tabs = [
     { id: 'events', label: '活動排程管理' },
     { id: 'idols', label: '動漫角色與偶像庫' },
@@ -1505,6 +1621,7 @@ export default function AdminPage() {
     { id: 'store', label: '商城庫存與出貨' },
     { id: 'messages', label: '粉絲諮詢與郵件回覆' },
     { id: 'members', label: '👥 會員與粉絲檔案' },
+    { id: 'settings', label: '🏢 營運法人與平台資訊' },
   ]
 
   return (
@@ -4794,6 +4911,217 @@ export default function AdminPage() {
                 </table>
               </div>
             )}
+          </div>
+        )}
+
+        {/* ============================================================ */}
+        {/* TAB 8: 營運法人與平台資訊設定 (site_settings) */}
+        {/* ============================================================ */}
+        {activeTab === 'settings' && (
+          <div className="space-y-6 animate-fade-in">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+                  <Building2 className="w-6 h-6 text-pink-600" />
+                  <span>營運法人與平台資訊管理 (Site Settings)</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  修改後將即時寫入 Supabase <code>site_settings</code> 資料表，並同步更新全站頁尾 (Footer)、聯絡我們頁面 (<code>/contact</code>) 及首頁贊助資訊。
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                {siteSettingsForm.updated_at && (
+                  <span className="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                    最後更新：{formatDisplayDateTime(siteSettingsForm.updated_at)}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={fetchSiteSettingsAdmin}
+                  disabled={isLoadingSiteSettings}
+                  className="px-4 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className={`w-4 h-4 ${isLoadingSiteSettings ? 'animate-spin' : ''}`} />
+                  <span>重新載入</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* 左側：營運設定編輯表單 (佔 2 欄) */}
+              <form
+                onSubmit={handleSaveSiteSettings}
+                className="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5"
+              >
+                <div className="space-y-1.5">
+                  <label className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                    <Building2 className="w-4 h-4 text-pink-500" />
+                    <span>營運法人名稱 (company_name) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={siteSettingsForm.company_name}
+                    onChange={(e) =>
+                      setSiteSettingsForm({ ...siteSettingsForm, company_name: e.target.value })
+                    }
+                    placeholder="例如：宇沛實業股份有限公司 (UPAY Corp.)"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-pink-500" />
+                    <span>營業登記／聯絡地址 (address) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={siteSettingsForm.address}
+                    onChange={(e) =>
+                      setSiteSettingsForm({ ...siteSettingsForm, address: e.target.value })
+                    }
+                    placeholder="例如：台北市松山區敦化北路207號9樓之6"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                      <Phone className="w-4 h-4 text-pink-500" />
+                      <span>專屬客服專線 (phone) *</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={siteSettingsForm.phone}
+                      onChange={(e) =>
+                        setSiteSettingsForm({ ...siteSettingsForm, phone: e.target.value })
+                      }
+                      placeholder="例如：+886 0911-027-688"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                      <Mail className="w-4 h-4 text-pink-500" />
+                      <span>官方直聯信箱 (email) *</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={siteSettingsForm.email}
+                      onChange={(e) =>
+                        setSiteSettingsForm({ ...siteSettingsForm, email: e.target.value })
+                      }
+                      placeholder="例如：opelwu2002@gmail.com"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                    <Landmark className="w-4 h-4 text-pink-500" />
+                    <span>贊助匯款帳戶資訊 (bank_info) *</span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={siteSettingsForm.bank_info}
+                    onChange={(e) =>
+                      setSiteSettingsForm({ ...siteSettingsForm, bank_info: e.target.value })
+                    }
+                    placeholder="例如：華南銀行民生分行 (008) · 戶名：宇沛實業股份有限公司"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition resize-none"
+                  />
+                  <p className="text-[11px] text-slate-400">
+                    此欄位將同步顯示於首頁「守護 OshiPulse 跨國聲量競技場 (Server Fuel Support)」贊助橫幅與能量補給彈窗中。
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSiteSettingsForm({
+                        ...siteSettingsForm,
+                        company_name: DEFAULT_SITE_SETTINGS.company_name,
+                        address: DEFAULT_SITE_SETTINGS.address,
+                        phone: DEFAULT_SITE_SETTINGS.phone,
+                        email: DEFAULT_SITE_SETTINGS.email,
+                        bank_info: DEFAULT_SITE_SETTINGS.bank_info,
+                      })
+                    }
+                    className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+                  >
+                    還原預設資訊
+                  </button>
+
+                  <button
+                    type="submit"
+                    disabled={isSavingSiteSettings}
+                    className="px-6 py-3 text-sm font-black text-white bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 rounded-2xl shadow-lg shadow-pink-500/20 transition flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  >
+                    <Save className="w-4 h-4" />
+                    <span>{isSavingSiteSettings ? '正在同步寫入 Supabase...' : '儲存變更並即時同步全站'}</span>
+                  </button>
+                </div>
+              </form>
+
+              {/* 右側：前台即時預覽卡片 */}
+              <div className="space-y-4">
+                <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-black uppercase tracking-wider text-slate-400">
+                      前台頁尾 / 聯絡頁即時預覽
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+                      LIVE PREVIEW
+                    </span>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2.5 text-xs text-slate-600">
+                    <div className="font-black text-slate-900 text-sm">
+                      {siteSettingsForm.company_name || '（尚未填寫法人名稱）'}
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <span>{siteSettingsForm.address || '（尚未填寫地址）'}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-slate-400 shrink-0" />
+                      <span>{siteSettingsForm.phone || '（尚未填寫電話）'}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-slate-400 shrink-0" />
+                      <span className="text-purple-600 font-semibold">
+                        {siteSettingsForm.email || '（尚未填寫信箱）'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-purple-50 via-pink-50 to-amber-50 rounded-3xl p-6 border border-purple-100 space-y-2">
+                  <div className="text-[11px] font-black uppercase tracking-wider text-purple-600">
+                    首頁贊助橫幅預覽 (Server Fuel Support)
+                  </div>
+                  <div className="text-sm font-black text-slate-900">
+                    守護 OshiPulse 跨國聲量競技場
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    每一份微小的補給，都是推動 OshiPulse 為更多偶像點亮舞台的能量。
+                    <span className="font-bold text-slate-900">
+                      {siteSettingsForm.bank_info || '（尚未填寫匯款資訊）'}
+                    </span>
+                    。
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </main>

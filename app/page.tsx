@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { useAppStore } from "@/lib/store";
+import { useSiteSettings } from "@/lib/siteSettings";
 import MissionCenter from "@/components/MissionCenter";
 import TugOfWarArena from "@/components/TugOfWarArena";
 import { MobileMascotInline } from "@/components/MascotWidget";
@@ -40,6 +41,7 @@ export default function HomePage() {
     openShareModal,
     openPersonalityQuiz,
   } = useAppStore();
+  const siteSettings = useSiteSettings();
   const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
   const [dbIdols, setDbIdols] = useState<any[]>([]);
   const [dbPledge, setDbPledge] = useState<any>(null);
@@ -830,7 +832,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500">宇沛實業直送防護包裝</span>
+              <span className="text-xs text-slate-500">{siteSettings.company_name} 直送防護包裝</span>
               <Link
                 href="/store"
                 className="px-4 py-2 bg-gradient-to-r from-cyber-rose to-cyber-violet text-white text-xs font-bold rounded-xl shadow-md hover:opacity-95 transition-all"
@@ -879,7 +881,7 @@ export default function HomePage() {
             守護 OshiPulse 跨國聲量競技場
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-            每一份微小的補給，都是推動 OshiPulse 為更多偶像點亮舞台的能量。華南銀行民生分行 (008) · 戶名：宇沛實業股份有限公司。
+            每一份微小的補給，都是推動 OshiPulse 為更多偶像點亮舞台的能量。{siteSettings.bank_info}。
           </p>
         </div>
         <button
