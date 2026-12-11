@@ -15,6 +15,7 @@ export default function IdolsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [sortBy, setSortBy] = useState<"votes" | "debut">("votes");
   const [dbIdols, setDbIdols] = useState<any[]>([]);
+  const [todayBattle, setTodayBattle] = useState<any>(null);
 
   // 🛡️ 即時同步：進入前台名冊庫時向 API 同步最新 Supabase 角色清單與立繪
   useEffect(() => {
@@ -29,7 +30,25 @@ export default function IdolsPage() {
         console.warn("前台載入資料庫角色失敗，平滑切換至本機快取:", err);
       }
     }
+    async function loadTodayBattle() {
+      try {
+        const res = await fetch(`/api/admin/battles?t=${Date.now()}`);
+        const json = await res.json();
+        if (json.success) {
+          const list: any[] = Array.isArray(json.battles) ? json.battles : [];
+          const live =
+            list.find((b) => (b.effective_status || b.status) === "live") ||
+            json.battle ||
+            list[0] ||
+            null;
+          setTodayBattle(live);
+        }
+      } catch {
+        // 對戰快訊載入失敗時不顯示該列，不影響名人堂本身
+      }
+    }
     loadLatestIdols();
+    loadTodayBattle();
   }, []);
 
   // 統一資料來源：資料庫優先，並對齊 image_url / avatar 實體欄位，徹底排除偽色塊
@@ -117,6 +136,32 @@ export default function IdolsPage() {
           收錄跨越美、日、中、台、韓五國的歌手、演員、聲優、創作者與虛擬偶像。每一份真誠的點擊，都將化作舞台頂點的耀目光芒！
         </p>
       </div>
+
+      {/* 今日對戰快訊列：一眼看到今天對戰與領先者，一鍵去應援 */}
+      {todayBattle && (
+        <Link
+          href="/battles"
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs hover:bg-rose-100/70 transition-colors"
+        >
+          <span className="inline-flex items-center gap-1.5 font-black text-cyber-rose shrink-0">
+            <span className="w-2 h-2 rounded-full bg-cyber-rose animate-pulse" />
+            今日對戰
+          </span>
+          <span className="font-bold text-slate-900 truncate">
+            {todayBattle.red_name} vs {todayBattle.blue_name}
+          </span>
+          <span className="text-slate-600">
+            領先：
+            <span className="font-black text-slate-900">
+              {Number(todayBattle.red_votes || 0) >= Number(todayBattle.blue_votes || 0)
+                ? todayBattle.red_name
+                : todayBattle.blue_name}
+            </span>
+            （{Math.abs(Number(todayBattle.red_votes || 0) - Number(todayBattle.blue_votes || 0)).toLocaleString()} 票差距）
+          </span>
+          <span className="ml-auto font-bold text-cyber-violet shrink-0">去應援 →</span>
+        </Link>
+      )}
 
       {/* 搜尋與多重篩選面板 */}
       <div className="bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-4">
