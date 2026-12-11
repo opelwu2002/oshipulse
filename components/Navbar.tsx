@@ -188,10 +188,10 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-40">
+    <header className="bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-soft sticky top-0 z-40">
       {/* 🌟 偶像專屬打氣問候橫幅 (登入後顯示) */}
       {activeUser && (
-        <div className="bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 text-white text-xs sm:text-sm py-1.5 px-3 text-center font-medium flex flex-wrap items-center justify-center gap-1.5 shadow-xs animate-fade-in">
+        <div className="bg-gradient-to-r from-pink-400 via-rose-400 to-violet-400 text-white text-xs sm:text-sm py-1.5 px-3 text-center font-medium flex flex-wrap items-center justify-center gap-1.5 shadow-xs animate-fade-in">
           <span>
             ✨ 歡迎回來，{activeProfile?.nickname || activeProfile?.username || "熱情粉絲"}！
           </span>
@@ -207,11 +207,11 @@ export default function Navbar() {
         
         {/* Logo 區 */}
         <Link href="/" className="flex items-center space-x-1.5 sm:space-x-2 shrink-0 group">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-pink-500/20 group-hover:scale-105 transition-transform shrink-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-tr from-pink-400 via-rose-400 to-violet-400 flex items-center justify-center text-white shadow-md shadow-pink-300/40 group-hover:scale-105 transition-transform shrink-0">
             <Flame className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
           </div>
           <div className="flex flex-col shrink-0">
-            <span className="text-base sm:text-lg font-extrabold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent leading-tight whitespace-nowrap">
+            <span className="text-base sm:text-lg font-extrabold bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent leading-tight whitespace-nowrap">
               OshiPulse
             </span>
             <span className="text-[10px] text-slate-400 font-medium whitespace-nowrap hidden sm:block">
@@ -313,7 +313,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   href="/member"
-                  className="hidden sm:inline-flex px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-pink-600 rounded-full hover:bg-pink-700 shadow-sm transition shrink-0 whitespace-nowrap cursor-pointer"
+                  className="hidden sm:inline-flex px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-pink-400 to-violet-400 rounded-full hover:from-pink-500 hover:to-violet-500 shadow-sm shadow-pink-300/40 transition shrink-0 whitespace-nowrap cursor-pointer"
                 >
                   📝 註冊會員
                 </Link>
@@ -395,7 +395,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-50 overflow-hidden animate-fade-in">
           {/* 半透明毛玻璃暗色背景遮罩 */}
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#3D3350]/50 backdrop-blur-xs transition-opacity"
             onClick={() => setDrawerOpen(false)}
           />
 
@@ -411,11 +411,11 @@ export default function Navbar() {
                   onClick={() => setDrawerOpen(false)}
                   className="flex items-center space-x-2"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-pink-500/20">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-400 via-rose-400 to-violet-400 flex items-center justify-center text-white shadow-md shadow-pink-300/40">
                     <Flame className="w-4 h-4 fill-white" />
                   </div>
                   <div>
-                    <span className="text-base font-black bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                    <span className="text-base font-black bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent">
                       OshiPulse
                     </span>
                     <span className="text-[10px] text-slate-400 block font-bold">
@@ -438,7 +438,7 @@ export default function Navbar() {
                 {activeUser ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white font-bold shrink-0 shadow-xs">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-400 to-violet-400 flex items-center justify-center text-white font-bold shrink-0 shadow-xs">
                         {activeProfile?.nickname?.[0] || activeProfile?.username?.[0] || "推"}
                       </div>
                       <div className="min-w-0">
@@ -467,7 +467,7 @@ export default function Navbar() {
                       <Link
                         href="/member"
                         onClick={() => setDrawerOpen(false)}
-                        className="flex-1 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold shadow-xs transition text-center"
+                        className="flex-1 py-2 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold shadow-xs transition text-center"
                       >
                         🔐 登入 / 註冊
                       </Link>
