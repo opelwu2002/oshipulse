@@ -140,7 +140,7 @@ export default function MissionCenter() {
                 <div>
                   <h3
                     className={`font-black text-sm ${
-                      mission.completed ? "text-emerald-900 line-through opacity-80" : "text-slate-900"
+                      mission.completed ? "text-emerald-900" : "text-slate-900"
                     }`}
                   >
                     {mission.title}
