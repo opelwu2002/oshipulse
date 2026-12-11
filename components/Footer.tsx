@@ -19,13 +19,13 @@ export default function Footer() {
   const siteSettings = useSiteSettings();
 
   return (
-    <footer className="w-full bg-slate-50 border-t border-slate-200/80 pt-12 pb-24 sm:pb-12 text-slate-600">
+    <footer className="w-full bg-gradient-to-b from-white to-[#FDF2F7] border-t border-pink-100 pt-12 pb-24 sm:pb-12 text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* 品牌與理念 */}
           <div className="md:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-cyber-rose to-cyber-violet flex items-center justify-center text-white shadow-md shadow-cyber-rose/25">
+              <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-pink-400 to-violet-400 flex items-center justify-center text-white shadow-md shadow-pink-300/40">
                 <Flame className="w-5 h-5 fill-white" />
               </div>
               <span className="text-xl font-black text-slate-900">
@@ -38,9 +38,9 @@ export default function Footer() {
             <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={openDonateModal}
-                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-full transition-all shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-pink-700 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-all shadow-sm"
               >
-                <HeartHandshake className="w-4 h-4 text-amber-600" />
+                <HeartHandshake className="w-4 h-4 text-pink-500" />
                 <span>伺服器能量補給贊助</span>
               </button>
             </div>
