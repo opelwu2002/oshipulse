@@ -5000,7 +5000,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setSiteSettingsForm({ ...siteSettingsForm, address: e.target.value })
                     }
-                    placeholder="例如：台北市松山區敦化北路207號9樓之6"
+                    placeholder="例如：台北市松山區八德路三段164號3樓之7"
                     className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 focus:outline-none focus:border-pink-500 focus:bg-white transition"
                   />
                 </div>
