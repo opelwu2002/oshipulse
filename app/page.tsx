@@ -81,10 +81,14 @@ export default function HomePage() {
 
         const inventoryJson = await inventoryRes.json();
         if (inventoryJson.success) {
-          if (inventoryJson.featured) {
+          // 後台下架 (is_active=false) 的商品不應成為首頁推薦
+          const activeItems = Array.isArray(inventoryJson.data)
+            ? inventoryJson.data.filter((p: any) => p.is_active !== false)
+            : [];
+          if (inventoryJson.featured && inventoryJson.featured.is_active !== false) {
             setDbFeaturedProduct(inventoryJson.featured);
-          } else if (Array.isArray(inventoryJson.data) && inventoryJson.data.length > 0) {
-            setDbFeaturedProduct(inventoryJson.data[0]);
+          } else if (activeItems.length > 0) {
+            setDbFeaturedProduct(activeItems[0]);
           } else {
             setDbFeaturedProduct(null);
           }
@@ -115,7 +119,8 @@ export default function HomePage() {
   const allIdols = useMemo(() => {
     if (dbIdols.length === 0) return idols;
 
-    return dbIdols.map((db) => {
+    // 後台「已封存 (archived)」的偶像不應出現在前台首頁排行/列表
+    return dbIdols.filter((db) => db.status !== "archived").map((db) => {
       const local = idols.find((i) => i.id === db.id);
       const finalImg = getIdolAvatar(db) || getIdolAvatar(local);
 
