@@ -252,12 +252,17 @@ export default function HomePage() {
       {/* 行動端吉祥物播報條 */}
       <MobileMascotInline />
 
-      {/* Hero 區域：純白 Bento 標題宣示與快捷應援按鈕 */}
+      {/* Hero 區域：今日對戰擂台置頂，一眼看到領先者與應援按鈕 */}
       <section className="space-y-6">
+        {/* 頂級拔河擂台 (Tug of War Arena) */}
+        <div id="tug-of-war-arena">
+          <TugOfWarArena />
+        </div>
+
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-black text-cyber-rose shadow-2xs">
             <Flame className="w-4 h-4 fill-cyber-rose animate-pulse" />
-            <span>2026 跨國偶像聲量大激戰 · 本機純前端離線模式已啟動</span>
+            <span>2026 跨國偶像聲量大激戰 · 即時連動資料庫</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
@@ -270,28 +275,51 @@ export default function HomePage() {
             跨越動漫原作、多媒體企劃、美日中台韓五國應援文化。透過科技防弊與即時拉扯的視覺呈現，記錄每一次「下剋上」的逆轉奇蹟！
           </p>
 
-          {/* 快捷互動膠囊 (測驗與任務) */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          {/* 快捷直達列：一鍵到對戰、名人堂、許願池、商城（手機優先橫向捲動） */}
+          <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 pt-1 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <a
+              href="#tug-of-war-arena"
+              className="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 shrink-0"
+            >
+              <Flame className="w-3.5 h-3.5 fill-white" />
+              <span>今日對戰</span>
+            </a>
+            <Link
+              href="/idols"
+              className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 shrink-0"
+            >
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+              <span>偶像名人堂</span>
+            </Link>
+            <Link
+              href="/collabs"
+              className="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-cyber-rose font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>聯名許願池</span>
+            </Link>
+            <Link
+              href="/store"
+              className="px-4 py-2 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-cyber-purple font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>周邊商城</span>
+            </Link>
             <button
               onClick={openPersonalityQuiz}
-              className="px-4 py-2 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-cyber-purple font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
+              className="px-4 py-2 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-cyber-purple font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyber-purple animate-spin" />
               <span>測測命定應援人格 ✦</span>
             </button>
             <a
               href="#mission-center"
-              className="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
+              className="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
             >
               <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>今日應援修煉所</span>
             </a>
           </div>
-        </div>
-
-        {/* 頂級拔河擂台 (Tug of War Arena) */}
-        <div id="tug-of-war-arena">
-          <TugOfWarArena />
         </div>
       </section>
 
