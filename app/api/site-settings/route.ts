@@ -7,7 +7,7 @@ export const revalidate = 0;
 const DEFAULT_SETTINGS = {
   id: "default",
   company_name: "宇沛實業股份有限公司 (UPAY Corp.)",
-  address: "台北市松山區敦化北路207號9樓之6",
+  address: "台北市松山區八德路三段164號3樓之7",
   phone: "+886 0911-027-688",
   email: "opelwu2002@gmail.com",
   bank_info: "華南銀行民生分行 (008) · 戶名：宇沛實業股份有限公司",
