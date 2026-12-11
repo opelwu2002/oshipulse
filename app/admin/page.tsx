@@ -1143,6 +1143,8 @@ export default function AdminPage() {
         min_votes_to_buy: Number(editingInventory.min_votes_to_buy) || 0,
         source_type: editingInventory.source_type || 'collab_exclusive',
         image_url: editingInventory.image_url,
+        // 後台上架/下架開關：API PUT 已支援 is_active，之前表單未傳此欄位故無法下架
+        is_active: editingInventory.is_active ?? true,
       }
 
       const res = await fetch(url, {
@@ -4328,6 +4330,22 @@ export default function AdminPage() {
                           <option value="official_regular">官方常態正版</option>
                         </select>
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        上架狀態
+                      </label>
+                      <label className="flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2 text-sm cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editingInventory.is_active ?? true}
+                          onChange={(e) => setEditingInventory({ ...editingInventory, is_active: e.target.checked })}
+                        />
+                        <span className="font-bold text-slate-700">
+                          {editingInventory.is_active ?? true ? '上架展示中' : '已下架（前台隱藏）'}
+                        </span>
+                      </label>
                     </div>
 
                     <div>
