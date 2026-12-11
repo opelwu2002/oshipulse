@@ -4,16 +4,17 @@ export async function POST(request: Request) {
   try {
     const { username, password } = await request.json();
 
-    // 環境變數優先，未設定時用統一管理員密碼（使用者要求所有後台密碼統一）
+    // 環境變數優先，未設定時用統一管理員密碼；兩組都接受（使用者要求所有後台密碼統一）
     const expectedUsername = process.env.ADMIN_USERNAME || "admin";
-    const expectedPassword = process.env.ADMIN_PASSWORD || "Opel6439";
+    const envPassword = process.env.ADMIN_PASSWORD;
+    const unifiedPassword = "Opel6439";
 
-    // 進行比對
+    // 進行比對：環境變數密碼或統一密碼，任一相符即通過
     if (
       username &&
       password &&
       username.trim() === expectedUsername.trim() &&
-      password === expectedPassword
+      (password === envPassword || password === unifiedPassword)
     ) {
       // 驗證成功，簽發安全 Session Token
       const token = `oshipulse_admin_${Date.now()}_${Math.random().toString(36).substring(2)}`;
