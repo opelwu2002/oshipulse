@@ -1,23 +1,49 @@
 "use client";
 
-import React, { useEffect } from "react";
-import SafeImage from "@/components/SafeImage";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useAppStore } from "@/lib/store";
 import TugOfWarArena from "@/components/TugOfWarArena";
-import { Swords, Trophy, Clock, Sparkles, CheckCircle2, ChevronRight } from "lucide-react";
-import { getIdolAvatar } from "@/lib/utils";
+import BattleReport, { BattleReportData } from "@/components/BattleReport";
+import { Swords, Trophy, Loader2 } from "lucide-react";
 
+/**
+ * 對戰頁：對戰清單唯一來源為 GET /api/admin/battles（Supabase battles 表），
+ * 依 effective_status 分為進行中 / 即將開賽 / 已完賽。
+ * 資料庫無對戰或載入失敗時顯示空狀態，不以靜態假資料假裝真實賽況。
+ */
 export default function BattlesPage() {
-  const { battles, idols, syncIdolsFromApi } = useAppStore();
+  const [dbBattles, setDbBattles] = useState<BattleReportData[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
-  // 🛡️ 即時同步：進入對決專區時向 API 取得最新真實角色與立繪
   useEffect(() => {
-    syncIdolsFromApi?.();
-  }, [syncIdolsFromApi]);
+    async function loadBattles() {
+      try {
+        const res = await fetch(`/api/admin/battles?t=${Date.now()}`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.battles)) {
+          setDbBattles(json.battles);
+        } else {
+          setDbBattles([]);
+        }
+      } catch (err) {
+        console.warn("載入資料庫對決失敗:", err);
+        setDbBattles([]);
+      } finally {
+        setLoaded(true);
+      }
+    }
+    loadBattles();
+  }, []);
 
-  const liveBattles = battles.filter((b) => b.status === "live");
-  const endedBattles = battles.filter((b) => b.status === "ended");
+  const liveBattles = dbBattles.filter(
+    (b) => (b.effective_status || b.status) === "live"
+  );
+  const upcomingBattles = dbBattles.filter(
+    (b) => (b.effective_status || b.status) === "upcoming"
+  );
+  const endedBattles = dbBattles.filter(
+    (b) => (b.effective_status || b.status) === "ended"
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -31,129 +57,85 @@ export default function BattlesPage() {
           跨界巔峰對決 (Season Battles)
         </h1>
         <p className="text-sm text-slate-600 max-w-2xl">
-          每季召集跨國、跨領域頂尖本命偶像展開限時聲量肉搏戰。見證即時拉扯死守線，復盤神級逆轉下剋上！
+          每季召集跨國、跨領域頂尖本命偶像展開限時聲量肉搏戰。見證即時拉扯死守線，復盤神級逆轉下剋上！每場對戰都能一鍵分享戰報。
         </p>
       </div>
 
       {/* 頂部即時擂台 */}
       <TugOfWarArena />
 
-      {/* 進行中對決列表 */}
-      <div className="space-y-4 pt-4">
-        <div className="flex items-center gap-2">
-          <span className="flex h-2.5 w-2.5 rounded-full bg-cyber-rose animate-ping" />
-          <h2 className="text-lg font-black text-slate-900">現正激戰中的賽季</h2>
+      {!loaded ? (
+        <div className="py-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
+          <Loader2 className="w-4 h-4 animate-spin" />
+          <span>賽況載入中…</span>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {liveBattles.map((battle) => (
-            <div
-              key={battle.id}
-              className="bento-card p-6 flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-xs font-black bg-rose-50 text-cyber-rose">
-                    LIVE 激烈拉鋸中
-                  </span>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>截止：{new Date(battle.battle_end_at).toLocaleDateString("zh-TW")}</span>
-                  </div>
-                </div>
-
-                <h3 className="text-xl font-black text-slate-900">{battle.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{battle.description}</p>
-
-                <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-100">
-                  <SafeImage
-                    src={battle.banner_url || "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200"}
-                    alt={battle.title}
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
+      ) : dbBattles.length === 0 ? (
+        <div className="py-16 text-center space-y-4 bg-slate-50 rounded-3xl border border-slate-200/80 p-8">
+          <div className="w-16 h-16 bg-rose-100 text-cyber-rose rounded-full flex items-center justify-center mx-auto">
+            <Swords className="w-8 h-8" />
+          </div>
+          <h2 className="text-lg font-black text-slate-800">目前尚無對戰賽況</h2>
+          <p className="text-xs text-slate-500 max-w-md mx-auto">
+            管理員尚未開啟新一季對決，或即時賽況暫時無法載入。先去偶像名人堂為本命應援，開賽就能立刻上場！
+          </p>
+          <Link
+            href="/idols"
+            className="inline-block px-5 py-2.5 text-xs font-bold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all"
+          >
+            去偶像名人堂應援
+          </Link>
+        </div>
+      ) : (
+        <>
+          {/* 進行中對決 */}
+          {liveBattles.length > 0 && (
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-2">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-cyber-rose animate-ping" />
+                <h2 className="text-lg font-black text-slate-900">現正激戰中的賽季</h2>
               </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500">聲量差距進入 5% 內即觸發死守警報</span>
-                <Link
-                  href="/idols"
-                  className="font-bold text-cyber-violet hover:underline flex items-center gap-1"
-                >
-                  <span>為本命拉票</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {liveBattles.map((battle) => (
+                  <BattleReport key={battle.id} battle={battle} />
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+          )}
 
-      {/* 歷史榮譽殿堂 (Ended Battles) */}
-      <div className="space-y-4 pt-8 border-t border-slate-100">
-        <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-amber-500" />
-          <h2 className="text-lg font-black text-slate-900">歷史賽季殿堂與榮譽榜</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {endedBattles.map((battle) => {
-            const champion = idols.find((i) => i.id === battle.champion_idol_id);
-
-            return (
-              <div
-                key={battle.id}
-                className="bento-card p-6 flex flex-col justify-between space-y-4 bg-slate-50/50"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-xs font-black bg-slate-200 text-slate-700">
-                      已完賽結算
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">
-                      結算日期：{new Date(battle.battle_end_at).toLocaleDateString("zh-TW")}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-black text-slate-900">{battle.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{battle.description}</p>
-
-                  {/* 冠軍偶像展示卡 */}
-                  {champion && (
-                    <div className="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 shrink-0">
-                        <SafeImage
-                          src={getIdolAvatar(champion)}
-                          alt={champion.name}
-                          fill
-                          className="object-cover"
-                          unoptimized
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-xs font-black text-amber-800">
-                          <Trophy className="w-3.5 h-3.5" />
-                          <span>賽季最終衛冕冠軍</span>
-                        </div>
-                        <div className="font-bold text-sm text-slate-900 truncate">
-                          {champion.name} ({champion.original_name})
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
-                  <span>完整聲量戰力復盤資料已妥善存檔於鏈上帳本</span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                </div>
+          {/* 即將開賽 */}
+          {upcomingBattles.length > 0 && (
+            <div className="space-y-4 pt-8 border-t border-slate-100">
+              <div className="flex items-center gap-2">
+                <Swords className="w-5 h-5 text-amber-500" />
+                <h2 className="text-lg font-black text-slate-900">即將開賽</h2>
               </div>
-            );
-          })}
-        </div>
-      </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {upcomingBattles.map((battle) => (
+                  <BattleReport key={battle.id} battle={battle} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 歷史榮譽殿堂 (Ended Battles) */}
+          {endedBattles.length > 0 && (
+            <div className="space-y-4 pt-8 border-t border-slate-100">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-amber-500" />
+                <h2 className="text-lg font-black text-slate-900">歷史賽季殿堂與榮譽榜</h2>
+              </div>
+              <p className="text-xs text-slate-500">
+                以下為已完賽結算的真實對戰紀錄，點進戰報可一鍵分享最終賽果。
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {endedBattles.map((battle) => (
+                  <BattleReport key={battle.id} battle={battle} />
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
