@@ -253,7 +253,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 bg-white">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
       {/* 行動端吉祥物播報條 */}
       <MobileMascotInline />
 
@@ -291,7 +291,7 @@ export default function HomePage() {
             </a>
             <Link
               href="/idols"
-              className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 shrink-0"
+              className="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shadow-pink-300/50 hover:scale-105 active:scale-95 shrink-0"
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
               <span>偶像名人堂</span>
@@ -319,7 +319,7 @@ export default function HomePage() {
             </button>
             <a
               href="#mission-center"
-              className="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+              className="px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
             >
               <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>今日應援修煉所</span>
@@ -340,7 +340,7 @@ export default function HomePage() {
               onClick={() => setSelectedFilter(tab.code)}
               className={`px-4 py-2 text-xs font-bold rounded-full transition-all shrink-0 cursor-pointer ${
                 selectedFilter === tab.code
-                  ? "bg-slate-900 text-white shadow-sm"
+                  ? "bg-gradient-to-r from-pink-400 to-violet-400 text-white shadow-sm shadow-pink-300/50"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60"
               }`}
             >
@@ -568,7 +568,7 @@ export default function HomePage() {
               <span className="text-xs text-slate-500">歷史對決與下剋上紀錄</span>
               <Link
                 href="/battles"
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1"
+                className="px-4 py-2 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold transition-all flex items-center gap-1 shadow-sm shadow-pink-300/50"
               >
                 <span>進入巔峰對決場</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -578,40 +578,40 @@ export default function HomePage() {
         )}
 
         {/* 全新增設：賽季全域應援聲量前五名列表 (Top 5 Cheering Volume Ranking) */}
-        <div className="col-span-1 md:col-span-2 lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6 relative overflow-hidden group">
+        <div className="col-span-1 md:col-span-2 lg:col-span-4 bg-gradient-to-br from-rose-50 via-purple-50 to-amber-50 text-slate-900 rounded-[2rem] p-6 sm:p-8 border border-pink-100 shadow-soft space-y-6 relative overflow-hidden group">
           {/* 背景氛圍光效 */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-pink-300/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-300/40 rounded-full blur-3xl pointer-events-none" />
 
           {/* 頂部標題列 */}
-          <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-white/10">
+          <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-pink-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center font-black">
-                <Trophy className="w-5 h-5 fill-amber-400" />
+              <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 border border-amber-200 flex items-center justify-center font-black">
+                <Trophy className="w-5 h-5 fill-amber-500" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-lg sm:text-xl font-black text-white tracking-wide">
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-wide">
                     全站應援聲量前五名列表
                   </h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-100 text-pink-600 border border-pink-200 font-bold">
                     TOP 5 CHEERING RANKING
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   即時連動 Supabase 資料庫 · 前五名具備下季巔峰對決種子擂台資格
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>即時連動中</span>
               </span>
               <Link
                 href="/idols"
-                className="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1 border border-white/10 cursor-pointer"
+                className="px-3.5 py-1 rounded-full bg-white hover:bg-pink-50 text-pink-600 text-xs font-bold transition flex items-center gap-1 border border-pink-200 cursor-pointer shadow-2xs"
               >
                 <span>完整名人堂</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -646,22 +646,22 @@ export default function HomePage() {
                   avatarBorder: "border-amber-600 ring-2 ring-amber-600/30",
                 },
                 {
-                  badge: "bg-slate-800 text-slate-300 border border-white/10",
-                  border: "border-white/10 hover:border-white/25 bg-white/5",
+                  badge: "bg-white text-slate-500 border border-slate-200",
+                  border: "border-pink-100 hover:border-pink-200 bg-white",
                   crown: "NO.4 殿軍",
-                  avatarBorder: "border-slate-600",
+                  avatarBorder: "border-pink-200",
                 },
                 {
-                  badge: "bg-slate-800 text-slate-300 border border-white/10",
-                  border: "border-white/10 hover:border-white/25 bg-white/5",
+                  badge: "bg-white text-slate-500 border border-slate-200",
+                  border: "border-pink-100 hover:border-pink-200 bg-white",
                   crown: "NO.5 晉級",
-                  avatarBorder: "border-slate-600",
+                  avatarBorder: "border-pink-200",
                 },
               ][index] || {
-                badge: "bg-slate-800 text-slate-300 border border-white/10",
-                border: "border-white/10 hover:border-white/25 bg-white/5",
+                badge: "bg-white text-slate-500 border border-slate-200",
+                border: "border-pink-100 hover:border-pink-200 bg-white",
                 crown: `#${index + 1}`,
-                avatarBorder: "border-slate-600",
+                avatarBorder: "border-pink-200",
               };
 
               return (
@@ -680,7 +680,7 @@ export default function HomePage() {
                   {/* 偶像頭像與姓名 */}
                   <div className="text-center flex flex-col items-center">
                     <div
-                      className={`relative w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden mb-2 border-2 ${rankStyles.avatarBorder} bg-slate-800 transition-transform group-hover/card:scale-105 duration-300`}
+                      className={`relative w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden mb-2 border-2 ${rankStyles.avatarBorder} bg-pink-50 transition-transform group-hover/card:scale-105 duration-300`}
                     >
                       <SafeImage
                         src={getIdolAvatar(idol)}
@@ -692,12 +692,12 @@ export default function HomePage() {
                     </div>
                     <Link
                       href={`/idols/${idol.id}`}
-                      className="font-black text-sm text-white hover:text-pink-300 truncate max-w-[130px] transition-colors"
+                      className="font-black text-sm text-slate-900 hover:text-pink-600 truncate max-w-[130px] transition-colors"
                       title={idol.name}
                     >
                       {idol.name}
                     </Link>
-                    <span className="text-[11px] text-slate-400 truncate max-w-[130px] mt-0.5">
+                    <span className="text-[11px] text-slate-500 truncate max-w-[130px] mt-0.5">
                       {idol.original_name || idol.work || "超人氣本命"}
                     </span>
                   </div>
@@ -705,13 +705,13 @@ export default function HomePage() {
                   {/* 聲量數據與進度條 */}
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-400 text-[11px]">聲量票數</span>
-                      <span className="font-black text-white text-sm">
+                      <span className="text-slate-500 text-[11px]">聲量票數</span>
+                      <span className="font-black text-slate-900 text-sm">
                         {formatNumber(idol.vote_count)}
                       </span>
                     </div>
                     {/* 相對榜首進度條 */}
-                    <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div className="w-full bg-pink-100 rounded-full h-1.5 overflow-hidden">
                       <div
                         className="h-full bg-gradient-to-r from-pink-500 to-amber-400 rounded-full transition-all duration-500"
                         style={{ width: `${ratio}%` }}
@@ -729,14 +729,14 @@ export default function HomePage() {
           </div>
 
           {/* 底部說明條 */}
-          <div className="relative z-10 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="relative z-10 pt-3 border-t border-pink-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <span className="flex items-center gap-1.5">
-              <Flame className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
+              <Flame className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
               <span>本榜單由全站每位粉絲的即時應援心跳聚合而成，落後者隨時可能發動下剋上逆襲！</span>
             </span>
             <Link
               href="/battles"
-              className="text-pink-400 hover:text-pink-300 font-bold flex items-center gap-1 shrink-0"
+              className="text-pink-600 hover:text-pink-700 font-bold flex items-center gap-1 shrink-0"
             >
               <span>查看巔峰對決場賽況</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -919,7 +919,7 @@ export default function HomePage() {
         </div>
         <button
           onClick={openDonateModal}
-          className="shrink-0 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold text-sm shadow-xl shadow-slate-900/10 flex items-center gap-2 transition-all active:scale-95"
+          className="shrink-0 px-6 py-3.5 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full font-bold text-sm shadow-xl shadow-pink-300/40 flex items-center gap-2 transition-all active:scale-95"
         >
           <HeartHandshake className="w-4 h-4 text-cyber-rose" />
           <span>前往能量補給贊助</span>
