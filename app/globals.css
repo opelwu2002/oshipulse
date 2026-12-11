@@ -3,67 +3,103 @@
 @tailwind utilities;
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #0F172A;
-  --cyber-violet: #8B5CF6;
-  --neon-rose: #F43F5E;
-  --sunburst-gold: #F59E0B;
+  --background: #fff9fb;
+  --foreground: #0f172a;
+  /* 柔和粉紫系：奶油粉 / 薰衣草紫 / 薄荷綠 / 奶油黃 */
+  --blush: #fff7fa;
+  --lavender: #f5f0ff;
+  --mint: #eafbf3;
+  --butter: #fff9e6;
+  --plum: #4a3a5e;
+  --cyber-violet: #8b5cf6;
+  --neon-rose: #f43f5e;
+  --sunburst-gold: #f59e0b;
 }
 
-html, body {
-  background-color: #FFFFFF !important;
-  color: #0F172A;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+html,
+body {
+  background-color: #fff9fb !important;
+  background-image: linear-gradient(180deg, #fff9fb 0%, #fdf7ff 45%, #fff9fb 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
 }
 
-/* 精緻 Bento Grid 現代純白卡片質感 */
+/* 精緻柔和卡片：加大圓角、粉色細邊、柔和粉紫陰影 */
 .bento-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  background-color: #ffffff;
+  border: 1px solid #f3e4ec;
+  border-radius: 1.75rem;
+  box-shadow:
+    0 6px 24px -6px rgba(190, 120, 160, 0.12),
+    0 2px 6px -1px rgba(15, 23, 42, 0.02);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .bento-card:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 12px 32px -4px rgba(139, 92, 246, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  border-color: #e9c9dc;
+  box-shadow:
+    0 14px 32px -6px rgba(190, 120, 160, 0.18),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
   transform: translateY(-2px);
 }
 
+/* 柔和粉紫漸層字：粉 → 薰衣草紫（不加金色，避免俗氣） */
 .cyber-gradient-text {
-  background: linear-gradient(135deg, #8B5CF6 0%, #F43F5E 50%, #F59E0B 100%);
+  background: linear-gradient(135deg, #f472b6 0%, #a78bfa 60%, #c084fc 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .cyber-button-gradient {
-  background: linear-gradient(135deg, #8B5CF6 0%, #F43F5E 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(244, 114, 182, 0.45);
 }
 
 .cyber-button-gradient:hover {
   opacity: 0.95;
-  box-shadow: 0 8px 24px -4px rgba(244, 63, 94, 0.35);
+  box-shadow: 0 8px 24px -4px rgba(167, 139, 250, 0.45);
 }
 
-/* 滾動條樣式優化 */
+/* 表單元件統一圓潤風格 + 粉色聚焦光暈（不改功能） */
+input,
+select,
+textarea {
+  border-radius: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #f9a8d4 !important;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+  outline: none;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 滾動條：粉色系細條 */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #fdf2f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #e9c9dc;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #d8a7c3;
 }
