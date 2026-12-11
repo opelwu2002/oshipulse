@@ -19,7 +19,7 @@ export default function MobileNav() {
   ];
 
   return (
-    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-1.5 safe-area-bottom">
+    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-pink-100 px-2 py-1.5 safe-area-bottom">
       <div className="flex items-center justify-around">
         {items.map((item) => {
           const Icon = item.icon;
@@ -31,7 +31,7 @@ export default function MobileNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center py-1 px-3 rounded-2xl transition-all ${
                 isActive
-                  ? "text-cyber-rose font-black scale-105"
+                  ? "text-pink-600 font-black scale-105 bg-pink-50"
                   : "text-slate-500 hover:text-slate-800 font-medium"
               }`}
             >
