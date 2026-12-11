@@ -53,10 +53,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-TW" className="scroll-smooth bg-white">
-      <body className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased selection:bg-rose-100 selection:text-rose-900">
+    <html lang="zh-TW" className="scroll-smooth bg-[#FFF9FB]">
+      <body className="min-h-screen flex flex-col bg-[#FFF9FB] text-slate-900 font-sans antialiased selection:bg-pink-200 selection:text-pink-900">
         <Navbar />
-        <main className="flex-1 w-full bg-white">{children}</main>
+        <main className="flex-1 w-full">{children}</main>
         <Footer />
         <MobileNav />
         <CartDrawer />
