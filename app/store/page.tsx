@@ -55,6 +55,8 @@ export default function StorePage() {
   }, [dbInventory, isLoaded, products]);
 
   const filteredProducts = allProducts.filter((p) => {
+    // 後台下架 (is_active=false) 的商品不應出現在前台商城
+    if ((p as any).is_active === false) return false;
     if (filterType === "ALL") return true;
     return p.source_type === filterType;
   });
