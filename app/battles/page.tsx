@@ -70,7 +70,7 @@ export default function BattlesPage() {
           <span>賽況載入中…</span>
         </div>
       ) : dbBattles.length === 0 ? (
-        <div className="py-16 text-center space-y-4 bg-slate-50 rounded-3xl border border-slate-200/80 p-8">
+        <div className="py-16 text-center space-y-4 bg-[#FDF7FA] rounded-[2rem] border border-pink-100 p-8">
           <div className="w-16 h-16 bg-rose-100 text-cyber-rose rounded-full flex items-center justify-center mx-auto">
             <Swords className="w-8 h-8" />
           </div>
@@ -80,7 +80,7 @@ export default function BattlesPage() {
           </p>
           <Link
             href="/idols"
-            className="inline-block px-5 py-2.5 text-xs font-bold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all"
+            className="inline-block px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-400 to-violet-400 rounded-full hover:from-pink-500 hover:to-violet-500 transition-all shadow-sm shadow-pink-300/50"
           >
             去偶像名人堂應援
           </Link>
