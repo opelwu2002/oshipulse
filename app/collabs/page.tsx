@@ -201,7 +201,12 @@ export default function CollabsPage() {
           eventsList = eventsJson.data;
         }
       }
-      setDbEvents(eventsList.map(extractEventImage));
+      setDbEvents(
+        eventsList
+          // 後台活動狀態「排程準備中 (籌備未開放)」與「已結束 (歷史存檔)」不應在前台展示
+          .filter((e: any) => e.status !== "排程準備中" && e.status !== "已結束")
+          .map(extractEventImage)
+      );
     } catch (err) {
       console.warn("直連 Supabase 資料庫讀取失敗:", err);
     } finally {
