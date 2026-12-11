@@ -64,7 +64,7 @@ export default function VoteButton({
         particleCount: 30,
         spread: 60,
         origin: { x, y },
-        colors: ["#F43F5E", "#8B5CF6", "#F59E0B", "#FDA4AF"],
+        colors: ["#F472B6", "#A78BFA", "#FBBF24", "#FDA4AF", "#6EE7B7"],
         shapes: ["circle"],
         scalar: 1.1,
         disableForReducedMotion: true,
@@ -155,7 +155,7 @@ export default function VoteButton({
     <div className="relative inline-block">
       {/* 應援成功靈動浮動 Toast 提示 */}
       {toastMessage && (
-        <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap bg-slate-900/95 text-white px-3 py-1 rounded-full text-xs font-bold shadow-xl border border-rose-500/40 backdrop-blur-md flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-200 pointer-events-none">
+        <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap bg-[#4A3A5E]/95 text-white px-3 py-1 rounded-full text-xs font-bold shadow-xl border border-pink-300/50 backdrop-blur-md flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-200 pointer-events-none">
           <Heart className="w-3 h-3 text-rose-400 fill-rose-400 animate-pulse" />
           <span>{toastMessage}</span>
           <Sparkles className="w-3 h-3 text-amber-300" />
@@ -167,7 +167,7 @@ export default function VoteButton({
         onClick={handleVote}
         disabled={isLoading}
         aria-label={`為 ${idolName} 應援投票`}
-        className={`group relative flex items-center justify-center font-bold text-white rounded-full transition-all duration-200 active:scale-95 shadow-md shadow-cyber-rose/25 bg-gradient-to-r from-cyber-rose via-rose-500 to-cyber-violet hover:shadow-lg hover:shadow-cyber-rose/40 hover:brightness-105 disabled:opacity-85 cursor-pointer ${sizeClasses} ${className}`}
+        className={`group relative flex items-center justify-center font-bold text-white rounded-full transition-all duration-200 active:scale-95 shadow-md shadow-pink-300/40 bg-gradient-to-r from-pink-400 via-rose-400 to-violet-400 hover:shadow-lg hover:shadow-pink-300/50 hover:brightness-105 disabled:opacity-85 cursor-pointer ${sizeClasses} ${className}`}
       >
         {isLoading ? (
           <Loader2 className="w-4 h-4 animate-spin text-white" />
