@@ -90,7 +90,7 @@ export default function StorePage() {
           onClick={() => setFilterType("ALL")}
           className={`px-4 py-2 rounded-full font-bold transition-all ${
             filterType === "ALL"
-              ? "bg-slate-900 text-white shadow-sm"
+              ? "bg-gradient-to-r from-pink-400 to-violet-400 text-white shadow-sm shadow-pink-300/50"
               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
           }`}
         >
@@ -120,7 +120,7 @@ export default function StorePage() {
 
       {/* 商品卡片列表 / 空狀態 */}
       {filteredProducts.length === 0 ? (
-        <div className="bento-card p-12 text-center flex flex-col items-center justify-center space-y-4 bg-slate-50/50">
+        <div className="bento-card p-12 text-center flex flex-col items-center justify-center space-y-4 bg-[#FDF7FA]">
           <div className="w-16 h-16 rounded-3xl bg-purple-50 text-cyber-purple flex items-center justify-center">
             <ShoppingBag className="w-8 h-8" />
           </div>
@@ -132,7 +132,7 @@ export default function StorePage() {
           </div>
           <Link
             href="/"
-            className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+            className="px-5 py-2.5 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold transition-all shadow-sm shadow-pink-300/50"
           >
             返回應援首頁
           </Link>
@@ -150,7 +150,7 @@ export default function StorePage() {
             >
               <div>
                 {/* 圖片展示 */}
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 bg-slate-100 border border-slate-100">
+                <div className="relative w-full aspect-square rounded-[1.75rem] overflow-hidden mb-4 bg-pink-50 border border-pink-100">
                   <SafeImage
                     src={product.images[0] || "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600"}
                     alt={product.title}
@@ -165,7 +165,7 @@ export default function StorePage() {
                         聯名限定
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-slate-900 text-white shadow-sm">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#4A3A5E] text-white shadow-sm">
                         官方正版
                       </span>
                     )}
@@ -212,7 +212,7 @@ export default function StorePage() {
                 {product.stock <= 0 ? (
                   <button
                     disabled
-                    className="w-full py-2.5 px-4 bg-slate-100 text-slate-400 border border-slate-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-not-allowed"
+                    className="w-full py-2.5 px-4 bg-slate-100 text-slate-400 border border-slate-200 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-not-allowed"
                   >
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>已售罄 (補貨中)</span>
@@ -220,7 +220,7 @@ export default function StorePage() {
                 ) : isLocked ? (
                   <button
                     onClick={() => openShareModal()}
-                    className="w-full py-2.5 px-4 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-cyber-rose border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-cyber-rose border border-slate-200 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Lock className="w-3.5 h-3.5 text-cyber-rose" />
                     <span>需 {product.min_votes_to_buy} 票解鎖 (去拉票)</span>
@@ -228,7 +228,7 @@ export default function StorePage() {
                 ) : (
                   <button
                     onClick={() => addToCart(product as any, 1)}
-                    className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 shadow-sm cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 shadow-sm shadow-pink-300/50 cursor-pointer"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
                     <span>加入應援袋</span>
