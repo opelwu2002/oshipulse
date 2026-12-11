@@ -11,9 +11,22 @@ import PersonalityQuizModal from "@/components/PersonalityQuizModal";
 import AIAssistantWidget from "@/components/AIAssistantWidget";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://oshipulse.vercel.app"),
   title: "OshiPulse (推しパルス) | 跨國偶像應援聲量競技平台",
   description:
     "宇沛實業 (UPAY Corp.) 打造！跨越美、日、中、台、韓五國應援文化，記錄每一次下剋上逆轉奇蹟，最公平透明的跨界偶像聲量擂台。",
+  alternates: {
+    canonical: "https://oshipulse.vercel.app",
+  },
+  openGraph: {
+    title: "OshiPulse (推しパルス) | 跨國偶像應援聲量競技平台",
+    description:
+      "宇沛實業 (UPAY Corp.) 打造！跨越美、日、中、台、韓五國應援文化，記錄每一次下剋上逆轉奇蹟，最公平透明的跨界偶像聲量擂台。",
+    url: "https://oshipulse.vercel.app",
+    siteName: "OshiPulse",
+    locale: "zh_TW",
+    type: "website",
+  },
   keywords: [
     "偶像應援",
     "推活",
