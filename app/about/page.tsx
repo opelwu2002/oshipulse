@@ -139,7 +139,7 @@ export default function AboutPage() {
           </div>
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">營業地址</div>
-            <div className="font-bold text-slate-900">台北市松山區敦化北路207號9樓之6</div>
+            <div className="font-bold text-slate-900">台北市松山區八德路三段164號3樓之7</div>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">客服與聯絡電話</div>
