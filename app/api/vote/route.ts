@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     // 1. 查詢該偶像當前資料庫紀錄
     const { data: idolData, error: fetchError } = await supabaseAdmin
       .from("idols")
-      .select("id, name, votes")
+      .select("id, name, votes, status")
       .eq("id", idol_id)
       .single();
 
@@ -31,7 +31,15 @@ export async function POST(request: Request) {
       // 容錯防呆：若資料庫尚無該偶像紀錄，嘗試讀取名冊若存在則自動 upsert 初始化
       return NextResponse.json(
         { success: false, message: `找不到該偶像項目 (${idol_id})` },
-        { status: 404 }
+        { status: 400 }
+      );
+    }
+
+    // 後台已封存的偶像停止前台投票（與後台「已封存」標籤一致）
+    if ((idolData as any).status === "archived") {
+      return NextResponse.json(
+        { success: false, message: `該偶像已封存，暫停前台投票` },
+        { status: 403 }
       );
     }
 
