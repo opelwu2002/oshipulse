@@ -80,7 +80,7 @@ export default function IdolCard({
 
       <div>
         {/* 1:1 頭像立繪展示區塊 */}
-        <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 bg-slate-100 border border-slate-200/80 shadow-inner">
+        <div className="relative w-full aspect-square rounded-[1.75rem] overflow-hidden mb-4 bg-pink-50 border border-pink-100 shadow-inner">
           <SafeImage
             src={rawImageUrl}
             alt={idol.name}
@@ -121,7 +121,7 @@ export default function IdolCard({
       </div>
 
       {/* 底部票數與應援按鈕 */}
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+      <div className="pt-3 border-t border-pink-50 flex items-center justify-between">
         <div>
           <span className="text-[10px] text-slate-400 block font-medium">累積應援聲量</span>
           <div className="flex items-baseline gap-1">
