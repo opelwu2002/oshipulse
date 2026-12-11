@@ -55,7 +55,8 @@ export default function IdolsPage() {
   const allIdols = useMemo(() => {
     if (dbIdols.length === 0) return idols;
 
-    return dbIdols.map((db) => {
+    // 後台「已封存 (archived)」的偶像不應出現在前台名冊
+    return dbIdols.filter((db) => db.status !== "archived").map((db) => {
       const local = idols.find((i) => i.id === db.id);
       const finalImg = getIdolAvatar(db) || getIdolAvatar(local);
 
