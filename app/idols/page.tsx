@@ -165,7 +165,7 @@ export default function IdolsPage() {
       )}
 
       {/* 搜尋與多重篩選面板 */}
-      <div className="bg-slate-50 border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-4">
+      <div className="bg-[#FDF7FA] border border-pink-100 rounded-[2rem] p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           {/* 關鍵字搜尋 */}
           <div className="relative flex-1">
@@ -202,7 +202,7 @@ export default function IdolsPage() {
               onClick={() => setSelectedCountry(c.code)}
               className={`px-3 py-1.5 rounded-full font-bold transition-all shrink-0 ${
                 selectedCountry === c.code
-                  ? "bg-slate-900 text-white shadow-sm"
+                  ? "bg-gradient-to-r from-pink-400 to-violet-400 text-white shadow-sm shadow-pink-300/50"
                   : "bg-white text-slate-600 hover:bg-slate-200 border border-slate-200"
               }`}
             >
@@ -232,7 +232,7 @@ export default function IdolsPage() {
 
       {/* 偶像列表 (Bento 格狀呈現，整合標準 IdolCard) */}
       {filtered.length === 0 ? (
-        <div className="py-16 text-center space-y-4 bg-slate-50 rounded-3xl border border-slate-200/80 p-8">
+        <div className="py-16 text-center space-y-4 bg-[#FDF7FA] rounded-[2rem] border border-pink-100 p-8">
           <div className="w-16 h-16 bg-purple-100 text-cyber-violet rounded-full flex items-center justify-center mx-auto text-2xl font-black">
             ✦
           </div>
@@ -246,7 +246,7 @@ export default function IdolsPage() {
               setSelectedCountry("ALL");
               setSelectedCategory("ALL");
             }}
-            className="px-5 py-2 text-xs font-bold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all cursor-pointer"
+            className="px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-pink-400 to-violet-400 rounded-full hover:from-pink-500 hover:to-violet-500 transition-all cursor-pointer shadow-sm shadow-pink-300/50"
           >
             重設篩選條件
           </button>
