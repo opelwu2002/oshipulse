@@ -75,7 +75,9 @@ export default function TugOfWarArena() {
   // 決定目前擂台戰況資料來源（資料庫優先，降級至 idols 前兩名）
   const isFromDb = Boolean(dbBattle);
   const battleStatus: "live" | "upcoming" | "ended" =
-    isFromDb && dbBattle?.status ? dbBattle.status : "live";
+    isFromDb && (dbBattle?.effective_status || dbBattle?.status)
+      ? (dbBattle.effective_status || dbBattle.status)
+      : "live";
   const battleStartTime = isFromDb ? dbBattle?.start_time : null;
   const battleEndTime = isFromDb ? dbBattle?.end_time : null;
 
