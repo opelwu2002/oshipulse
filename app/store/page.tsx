@@ -8,7 +8,8 @@ import { formatCurrency, formatNumber } from "@/lib/utils";
 import { ShoppingBag, Lock, Sparkles, Check, Filter, Heart, AlertCircle } from "lucide-react";
 
 export default function StorePage() {
-  const { products, idols, addToCart, bonusVotes, openShareModal } = useAppStore();
+  const { products, idols, addToCart, bonusVotes, openShareModal, cart, openCart } = useAppStore();
+  const cartItemCount = cart.reduce((acc, item) => acc + (item.quantity || 0), 0);
   const [dbInventory, setDbInventory] = useState<any[]>([]);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [filterType, setFilterType] = useState<"ALL" | "collab_exclusive" | "official_regular">("ALL");
@@ -74,8 +75,15 @@ export default function StorePage() {
         </p>
       </div>
 
-      {/* 篩選標籤 */}
+      {/* 篩選標籤 + 應援袋快捷鈕（一鍵查看已選商品，不必找購物車入口） */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+        <button
+          onClick={openCart}
+          className="px-4 py-2 rounded-full font-bold transition-all bg-cyber-rose text-white shadow-sm hover:opacity-90 shrink-0 flex items-center gap-1.5 cursor-pointer"
+        >
+          <ShoppingBag className="w-3.5 h-3.5" />
+          <span>應援袋（{cartItemCount} 件）</span>
+        </button>
         <button
           onClick={() => setFilterType("ALL")}
           className={`px-4 py-2 rounded-full font-bold transition-all ${
