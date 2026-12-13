@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     const byId = new Map((products || []).map((p: any) => [String(p.id), p]));
     let subtotal = 0;
     const lines: { id: string; title: string; price: number; qty: number; stock: number }[] = [];
-    for (const [pid, qty] of wanted) {
+    for (const [pid, qty] of Array.from(wanted.entries())) {
       const p: any = byId.get(pid);
       if (!p || p.is_active === false) return bad("購物袋中有已下架商品，請移除後再結帳");
       if (Number(p.stock) < qty) {
