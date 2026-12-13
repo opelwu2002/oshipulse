@@ -20,6 +20,11 @@ export default function CartDrawer() {
 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [checkoutSuccess, setCheckoutSuccess] = useState(false);
+  const [orderId, setOrderId] = useState("");
+  const [checkoutError, setCheckoutError] = useState("");
+  const [buyerName, setBuyerName] = useState("");
+  const [buyerPhone, setBuyerPhone] = useState("");
+  const [buyerAddress, setBuyerAddress] = useState("");
 
   if (!isCartOpen) return null;
 
@@ -28,14 +33,36 @@ export default function CartDrawer() {
   const grandTotal = total + shippingFee;
 
   const handleCheckout = async () => {
+    setCheckoutError("");
+    if (!buyerName.trim()) return setCheckoutError("請填寫收件人姓名");
+    if (!/^[0-9+\-\s]{8,20}$/.test(buyerPhone.trim())) return setCheckoutError("請填寫正確的聯絡電話");
+    if (buyerAddress.trim().length < 6) return setCheckoutError("請填寫完整收件地址");
     setIsCheckingOut(true);
     try {
-      // 呼叫結帳處理 (模擬或後端 API)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          buyer_name: buyerName.trim(),
+          buyer_phone: buyerPhone.trim(),
+          buyer_address: buyerAddress.trim(),
+          items: cart.map(({ product, quantity }) => ({
+            product_id: product.id,
+            quantity,
+          })),
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
+        setCheckoutError(json?.message || "訂單建立失敗，請稍後再試");
+        return;
+      }
+      setOrderId(json.order_id || "");
       setCheckoutSuccess(true);
       clearCart();
     } catch (err) {
       console.error("結帳失敗：", err);
+      setCheckoutError("網路連線失敗，訂單未建立，請稍後再試");
     } finally {
       setIsCheckingOut(false);
     }
@@ -77,8 +104,13 @@ export default function CartDrawer() {
                 </div>
                 <h3 className="text-xl font-black text-slate-900">訂單已成功建立！</h3>
                 <p className="text-sm text-slate-600">
-                  感謝您以實質行動應援本命！我們將儘速備貨並以最精緻的安全包裝寄出。
+                  感謝您以實質行動應援本命！訂單狀態為「待付款聯絡」，我們會以電話與您確認付款與出貨。
                 </p>
+                {orderId && (
+                  <p className="text-xs font-mono font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 inline-block">
+                    訂單編號：{orderId}
+                  </p>
+                )}
                 <button
                   onClick={() => {
                     setCheckoutSuccess(false);
@@ -172,12 +204,41 @@ export default function CartDrawer() {
                 </div>
               </div>
 
+              <div className="space-y-2 pt-1">
+                <input
+                  type="text"
+                  value={buyerName}
+                  onChange={(e) => setBuyerName(e.target.value)}
+                  placeholder="收件人姓名 *"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-500 focus:ring-1 focus:ring-rose-500 bg-white"
+                />
+                <input
+                  type="tel"
+                  value={buyerPhone}
+                  onChange={(e) => setBuyerPhone(e.target.value)}
+                  placeholder="聯絡電話 *（例：0912-345-678）"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-500 focus:ring-1 focus:ring-rose-500 bg-white"
+                />
+                <input
+                  type="text"
+                  value={buyerAddress}
+                  onChange={(e) => setBuyerAddress(e.target.value)}
+                  placeholder="收件地址 *"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-500 focus:ring-1 focus:ring-rose-500 bg-white"
+                />
+                {checkoutError && (
+                  <p className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                    {checkoutError}
+                  </p>
+                )}
+              </div>
+
               <button
                 onClick={handleCheckout}
                 disabled={isCheckingOut}
                 className="w-full py-3.5 px-4 bg-gradient-to-r from-cyber-rose via-rose-500 to-cyber-violet text-white font-black text-sm rounded-2xl shadow-lg shadow-cyber-rose/25 hover:opacity-95 transition-all flex items-center justify-center gap-2"
               >
-                <span>{isCheckingOut ? "正在處理訂單..." : "前往安全結帳"}</span>
+                <span>{isCheckingOut ? "正在建立訂單..." : "送出訂單（待付款聯絡）"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

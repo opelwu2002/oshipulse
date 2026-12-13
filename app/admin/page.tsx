@@ -1212,7 +1212,15 @@ export default function AdminPage() {
       if (json.tableMissing) {
         setTableMissingWarning('orders')
       } else if (json.success) {
-        setOrdersList(json.data || [])
+        const seenOrderIds = new Set<string>()
+        setOrdersList(
+          (json.data || []).filter((o: any) => {
+            const key = String(o.id)
+            if (seenOrderIds.has(key)) return false
+            seenOrderIds.add(key)
+            return true
+          })
+        )
       }
     } catch (e) {
       console.error(e)
@@ -1250,9 +1258,10 @@ export default function AdminPage() {
     if (!editingOrder) return
     setIsSavingOrder(true)
     try {
-      const cleanPayload = {
+      const cleanPayload: any = {
         buyer_name: (editingOrder.buyer_name || '').trim(),
         buyer_phone: (editingOrder.buyer_phone || '').trim(),
+        buyer_address: (editingOrder.buyer_address || '').trim(),
         item_name: (editingOrder.item_name || '').trim(),
         amount: Number(editingOrder.amount) || 0,
         status: editingOrder.status || 'pending',
@@ -3894,6 +3903,10 @@ export default function AdminPage() {
                           <td className="px-4 py-3 text-slate-600">
                             <div>{o.buyer_name || '會員下單'}</div>
                             <div className="text-[10px] text-slate-400">{o.buyer_phone || ''}</div>
+                            <div className="text-[10px] text-slate-400">
+                              {o.buyer_address ||
+                                (String(o.item_name || '').match(/收件地址：(.+)$/)?.[1] ?? '')}
+                            </div>
                           </td>
                           <td className="px-4 py-3 font-bold text-slate-900">
                             NT$ {(Number(o.amount) || 0).toLocaleString()}
@@ -4018,6 +4031,24 @@ export default function AdminPage() {
                           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500"
                         />
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        收件地址
+                      </label>
+                      <input
+                        type="text"
+                        value={
+                          editingOrder.buyer_address ??
+                          (String(editingOrder.item_name || '').match(/收件地址：(.+)$/)?.[1] ?? '')
+                        }
+                        onChange={(e) =>
+                          setEditingOrder({ ...editingOrder, buyer_address: e.target.value })
+                        }
+                        placeholder="收件地址"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500"
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

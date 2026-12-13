@@ -33,7 +33,7 @@ export async function GET() {
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const { id, buyer_name, buyer_phone, item_name, amount, status } = body;
+    const { id, buyer_name, buyer_phone, buyer_address, item_name, amount, status } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, message: "缺少訂單 ID" }, { status: 400 });
@@ -47,11 +47,22 @@ export async function PUT(request: Request) {
     if (status !== undefined) updatePayload.status = status;
 
     const supabaseAdmin = getSupabaseAdminClient();
-    const { data, error } = await supabaseAdmin
+    let payload: any = { ...updatePayload };
+    if (buyer_address !== undefined) payload.buyer_address = String(buyer_address).trim();
+    let { data, error } = await supabaseAdmin
       .from("orders")
-      .update(updatePayload)
+      .update(payload)
       .eq("id", id)
       .select();
+    if (error && buyer_address !== undefined && /buyer_address|column|schema cache/i.test(String(error.message || ""))) {
+      // orders 表尚無 buyer_address 欄位時，地址併入品名欄位保存
+      const addr = String(buyer_address).trim();
+      const baseItem = (updatePayload.item_name || "").replace(/｜收件地址：.*$/, "");
+      payload = { ...updatePayload, item_name: addr ? `${baseItem}｜收件地址：${addr}` : baseItem };
+      const retry = await supabaseAdmin.from("orders").update(payload).eq("id", id).select();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error) {
       console.error("[Orders PUT Error]:", error);
