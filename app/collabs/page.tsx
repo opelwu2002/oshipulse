@@ -170,7 +170,7 @@ export default function CollabsPage() {
         wishesList = wishesData;
       } else {
         // 備援：透過伺服器端管理員 API 讀取
-        const collabsRes = await fetch(`/api/admin/collabs?t=${Date.now()}`, {
+        const collabsRes = await fetch(`/api/public/collabs?t=${Date.now()}`, {
           cache: "no-store",
           headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
         });
@@ -192,7 +192,7 @@ export default function CollabsPage() {
         eventsList = eventsData;
       } else {
         // 備援：透過伺服器端管理員 API 讀取
-        const eventsRes = await fetch(`/api/admin/events?t=${Date.now()}`, {
+        const eventsRes = await fetch(`/api/public/events?t=${Date.now()}`, {
           cache: "no-store",
           headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
         });
@@ -263,10 +263,10 @@ export default function CollabsPage() {
 
     // 3. 發送至後端 API 即時寫入 Supabase 資料庫 (原子累加)
     try {
-      await fetch("/api/admin/collabs", {
-        method: "PUT",
+      await fetch("/api/public/vote", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: collabId, increment: 1 }),
+        body: JSON.stringify({ type: "collab", id: collabId }),
       });
     } catch (err) {
       console.warn("同步連署票數至資料庫失敗:", err);
