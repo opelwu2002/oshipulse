@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -93,6 +94,8 @@ export async function GET() {
 
 // PUT / POST: 新增或更新營運法人與平台設定資訊 (Upsert)
 async function handleUpsert(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const company_name = String(body.company_name ?? "").trim();
