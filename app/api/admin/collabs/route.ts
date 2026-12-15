@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -35,7 +36,9 @@ function embedImageIntoTheme(theme: string, imgUrl: string | null) {
 }
 
 // GET: 取得聯名許願集氣列表
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const supabaseAdmin = getSupabaseAdminClient();
     const { data, error } = await supabaseAdmin
@@ -57,6 +60,8 @@ export async function GET() {
 
 // POST: 新增聯名許願項目
 export async function POST(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const { brand, idol, theme, target, votes, status, image_url, start_time, end_time } = body;
@@ -117,6 +122,8 @@ export async function POST(request: Request) {
 
 // PUT: 編輯聯名許願或前台連署投票累加
 export async function PUT(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const { id, brand, idol, theme, target, votes, status, image_url, start_time, end_time, increment } = body;
@@ -215,6 +222,8 @@ export async function PUT(request: Request) {
 
 // DELETE: 刪除聯名許願項目
 export async function DELETE(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const { searchParams } = new URL(request.url);
     let id: any = searchParams.get("id");
