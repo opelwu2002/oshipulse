@@ -54,6 +54,9 @@ export default function StorePage() {
     });
   }, [dbInventory, isLoaded, products]);
 
+  // 是否真的有上架商品（下架不算）；無商品時不宣稱正版授權／官方直營
+  const hasProducts = allProducts.some((p) => (p as any).is_active !== false);
+
   const filteredProducts = allProducts.filter((p) => {
     // 後台下架 (is_active=false) 的商品不應出現在前台商城
     if ((p as any).is_active === false) return false;
@@ -67,13 +70,15 @@ export default function StorePage() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-cyber-rose text-xs font-black">
           <ShoppingBag className="w-3.5 h-3.5" />
-          <span>正版授權 · 應援限定周邊</span>
+          <span>{hasProducts ? "正版授權 · 應援限定周邊" : "應援周邊 · 上架籌備中"}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900">
           應援周邊商城 (OshiPulse Store)
         </h1>
         <p className="text-sm text-slate-600 max-w-2xl">
-          官方直營與跨國聯名特企周邊！部分珍稀限定商品設有「應援門檻解鎖」機制，唯有熱血粉絲方能供奉帶回！
+          {hasProducts
+            ? "官方直營與跨國聯名特企周邊！部分珍稀限定商品設有「應援門檻解鎖」機制，唯有熱血粉絲方能供奉帶回！"
+            : "目前還沒有周邊商品上架。想要什麼周邊，先到聯名許願池許願、提名你支持的偶像，集氣達標就有機會推出！"}
         </p>
       </div>
 
@@ -125,17 +130,29 @@ export default function StorePage() {
             <ShoppingBag className="w-8 h-8" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-black text-slate-900">目前尚無周邊商品上架</h3>
+            <h3 className="text-lg font-black text-slate-900">
+              {isLoaded ? "目前尚無周邊商品上架" : "周邊商品載入中…"}
+            </h3>
             <p className="text-sm text-slate-500 max-w-md mx-auto">
-              官方直營周邊與聯名限定特企商品正全力整備中，請鎖定最新上架公告！
+              {isLoaded
+                ? "商城還在籌備中，暫時沒有可購買的商品。先去聯名許願池許願、提名你想要的偶像周邊，集氣達標就有機會推出！"
+                : "正在確認最新上架狀態，請稍候。"}
             </p>
           </div>
-          <Link
-            href="/"
-            className="px-5 py-2.5 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold transition-all shadow-sm shadow-pink-300/50"
-          >
-            返回應援首頁
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Link
+              href="/collabs"
+              className="px-5 py-2.5 bg-gradient-to-r from-pink-400 to-violet-400 hover:from-pink-500 hover:to-violet-500 text-white rounded-full text-xs font-bold transition-all shadow-sm shadow-pink-300/50"
+            >
+              去許願池許願／提名周邊
+            </Link>
+            <Link
+              href="/idols"
+              className="px-5 py-2.5 bg-white border border-pink-200 text-slate-700 hover:bg-pink-50 rounded-full text-xs font-bold transition-all"
+            >
+              先為偶像應援集氣
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
