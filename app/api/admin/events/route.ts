@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -32,7 +33,9 @@ function embedImageIntoDesc(desc: string, imgUrl: string | null) {
 }
 
 // GET: 取得活動排程列表
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const supabaseAdmin = getSupabaseAdminClient();
     const { data, error } = await supabaseAdmin
@@ -56,6 +59,8 @@ export async function GET() {
 
 // POST: 新增活動排程
 export async function POST(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const { title, description, status, event_type, location, image_url, google_maps_url, start_time, end_time } = body;
@@ -112,6 +117,8 @@ export async function POST(request: Request) {
 
 // PUT: 編輯已建立的活動資料
 export async function PUT(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const { id, title, description, status, event_type, location, image_url, google_maps_url, start_time, end_time } = body;
@@ -173,6 +180,8 @@ export async function PUT(request: Request) {
 
 // DELETE: 刪除活動
 export async function DELETE(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
