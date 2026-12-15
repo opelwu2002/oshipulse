@@ -16,18 +16,31 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const isLoginPage = pathname === "/admin/login";
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const auth = sessionStorage.getItem("oshipulse_admin_auth");
-      if (auth === "true") {
-        setIsAuthenticated(true);
-        setUserRole("admin");
-      } else {
-        setIsAuthenticated(false);
-        if (!isLoginPage) {
+    if (typeof window === "undefined" || isLoginPage) return;
+    // 以伺服器 cookie session 為準（sessionStorage 旗標可被偽造，不可單獨信任）
+    let cancelled = false;
+    fetch("/api/admin/login", { cache: "no-store" })
+      .then((res) => {
+        if (cancelled) return;
+        if (res.ok) {
+          sessionStorage.setItem("oshipulse_admin_auth", "true");
+          setIsAuthenticated(true);
+          setUserRole("admin");
+        } else {
+          sessionStorage.removeItem("oshipulse_admin_auth");
+          sessionStorage.removeItem("oshipulse_admin_token");
+          setIsAuthenticated(false);
           window.location.replace("/admin/login");
         }
-      }
-    }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setIsAuthenticated(false);
+        window.location.replace("/admin/login");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [pathname, isLoginPage, router, setUserRole]);
 
   // 如果是登入頁，直接渲染
@@ -51,7 +64,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/login", { method: "DELETE" });
+    } catch {
+      // cookie 清除失敗不阻擋前端登出
+    }
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("oshipulse_admin_auth");
       sessionStorage.removeItem("oshipulse_admin_token");
