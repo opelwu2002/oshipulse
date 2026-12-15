@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -57,7 +58,9 @@ const FALLBACK_INVENTORY = [
 ];
 
 // GET: 取得商城商品清單與即時庫存
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const supabase = getSupabaseAdminClient();
     if (!supabase) {
@@ -109,6 +112,8 @@ export async function GET() {
 
 // PUT: 編輯商品資訊（價格、庫存剩餘量、品名等）
 export async function PUT(req: Request) {
+  const unauthorized = requireAdmin(req);
+  if (unauthorized) return unauthorized;
   try {
     const supabase = getSupabaseAdminClient();
     if (!supabase) {
@@ -158,6 +163,8 @@ export async function PUT(req: Request) {
 
 // POST: 新增周邊商品
 export async function POST(req: Request) {
+  const unauthorized = requireAdmin(req);
+  if (unauthorized) return unauthorized;
   try {
     const supabase = getSupabaseAdminClient();
     if (!supabase) {
@@ -209,6 +216,8 @@ export async function POST(req: Request) {
 
 // DELETE: 刪除商品
 export async function DELETE(req: Request) {
+  const unauthorized = requireAdmin(req);
+  if (unauthorized) return unauthorized;
   try {
     const supabase = getSupabaseAdminClient();
     if (!supabase) {
