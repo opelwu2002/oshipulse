@@ -18,7 +18,7 @@ export default function StorePage() {
   useEffect(() => {
     async function loadInventory() {
       try {
-        const res = await fetch(`/api/admin/inventory?t=${Date.now()}`);
+        const res = await fetch(`/api/public/inventory?t=${Date.now()}`);
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
           setDbInventory(json.data);
