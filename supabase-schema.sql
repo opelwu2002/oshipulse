@@ -214,11 +214,15 @@ CREATE TABLE IF NOT EXISTS public.orders (
   user_id TEXT,
   buyer_name TEXT,
   buyer_phone TEXT,
+  buyer_address TEXT,
   item_name TEXT NOT NULL,
   amount NUMERIC NOT NULL,
   status TEXT DEFAULT 'pending',
   created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
+
+-- 既有資料庫補欄位（在 Supabase oshipulse-db SQL Editor 執行）：
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS buyer_address TEXT;
 
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Orders full access" ON public.orders;
