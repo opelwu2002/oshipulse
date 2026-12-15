@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -29,7 +30,9 @@ const FALLBACK_PLEDGES = [
 ];
 
 // GET: 取得許願池列表與當前進行中許願池
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const supabaseAdmin = getSupabaseAdminClient();
     if (!supabaseAdmin) {
@@ -106,6 +109,8 @@ export async function GET() {
 
 // POST: 新增應援許願池項目
 export async function POST(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const {
@@ -168,6 +173,8 @@ export async function POST(request: Request) {
 
 // PUT: 編輯許願池或前台應援票數累加
 export async function PUT(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const {
@@ -269,6 +276,8 @@ export async function PUT(request: Request) {
 
 // DELETE: 刪除許願池項目
 export async function DELETE(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const { searchParams } = new URL(request.url);
     let id: any = searchParams.get("id");
