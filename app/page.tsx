@@ -881,13 +881,13 @@ export default function HomePage() {
             </div>
             <div>
               <span className="px-2.5 py-0.5 bg-slate-100 text-slate-500 rounded-full text-[10px] font-black uppercase mb-1.5 inline-block">
-                Official Merch
+                Merch
               </span>
               <h3 className="text-base font-black text-slate-900 mb-1">
                 目前尚無特企周邊上架
               </h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                官方正版周邊與限定企劃籌備中，敬請關注商城專區最新上架資訊！
+                商城還在籌備中，暫時沒有可購買的商品。先到聯名許願池許願、提名你想要的偶像周邊！
               </p>
             </div>
             <div className="pt-4 border-t border-slate-100 w-full flex items-center justify-center">
