@@ -105,7 +105,7 @@ export async function POST(request: Request) {
     if (withAddress.error) {
       // orders 表若尚無 buyer_address 欄位，地址併入品名欄位保存，不遺失收件資訊
       const msg = String(withAddress.error.message || "");
-      if (/buyer_address|column|schema cache/i.test(msg)) {
+      if (withAddress.error.code === "PGRST204" || withAddress.error.code === "42703" || /buyer_address|column|schema cache/i.test(msg)) {
         const retry = await supabase
           .from("orders")
           .insert({ ...basePayload, item_name: `${itemName}｜收件地址：${buyerAddress}` })
