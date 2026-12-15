@@ -426,7 +426,7 @@ export default function HomePage() {
                         <div className="font-mono font-black text-sm text-slate-900">
                           {formatNumber(idol.vote_count)}
                         </div>
-                        <div className="text-[10px] text-slate-400">聲量點數</div>
+                        <div className="text-[10px] text-slate-400">累積聲量</div>
                       </div>
                       <VoteButton idolId={idol.id} idolName={idol.name} size="sm" showText={false} />
                     </div>
@@ -506,7 +506,7 @@ export default function HomePage() {
                       <div className="text-[10px] font-bold text-rose-600">紅方陣營</div>
                       <div className="text-xs font-black text-slate-900 truncate">{displayBattle.red_name}</div>
                       <div className="text-xs font-mono font-bold text-rose-600">
-                        {formatNumber(displayBattle.red_votes)} 票
+                        賽季對戰票數 {formatNumber(displayBattle.red_votes)} 票
                       </div>
                     </div>
                   </div>
@@ -517,7 +517,7 @@ export default function HomePage() {
                       <div className="text-[10px] font-bold text-blue-600">藍方陣營</div>
                       <div className="text-xs font-black text-slate-900 truncate">{displayBattle.blue_name}</div>
                       <div className="text-xs font-mono font-bold text-blue-600">
-                        {formatNumber(displayBattle.blue_votes)} 票
+                        賽季對戰票數 {formatNumber(displayBattle.blue_votes)} 票
                       </div>
                     </div>
                     <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-blue-500 shrink-0 bg-white shadow-sm">
@@ -536,7 +536,7 @@ export default function HomePage() {
                 <div className="mt-3 space-y-1">
                   <div className="flex justify-between text-[11px] font-mono font-bold">
                     <span className="text-rose-600">{displayBattle.redRatio.toFixed(1)}%</span>
-                    <span className="text-slate-400 font-normal">擂台即時佔比</span>
+                    <span className="text-slate-400 font-normal">賽季對戰佔比</span>
                     <span className="text-blue-600">{displayBattle.blueRatio.toFixed(1)}%</span>
                   </div>
                   <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden flex">
@@ -705,7 +705,7 @@ export default function HomePage() {
                   {/* 聲量數據與進度條 */}
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-500 text-[11px]">聲量票數</span>
+                      <span className="text-slate-500 text-[11px]">累積聲量</span>
                       <span className="font-black text-slate-900 text-sm">
                         {formatNumber(idol.vote_count)}
                       </span>
@@ -785,7 +785,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="flex justify-between text-[11px] font-mono text-slate-500">
-                  <span>已集氣 {formatNumber(displayPledge.current_votes)} 票</span>
+                  <span>許願集氣 {formatNumber(displayPledge.current_votes)} 票</span>
                   <span>目標 {formatNumber(displayPledge.target_votes)} 票</span>
                 </div>
               </div>
