@@ -53,10 +53,10 @@ export default function HomePage() {
     async function loadLatestData() {
       try {
         const [idolsRes, pledgesRes, inventoryRes, battlesRes] = await Promise.all([
-          fetch(`/api/admin/idols?t=${Date.now()}`),
-          fetch(`/api/admin/pledges?t=${Date.now()}`),
-          fetch(`/api/admin/inventory?t=${Date.now()}`),
-          fetch(`/api/admin/battles?t=${Date.now()}`),
+          fetch(`/api/public/idols?t=${Date.now()}`),
+          fetch(`/api/public/pledges?t=${Date.now()}`),
+          fetch(`/api/public/inventory?t=${Date.now()}`),
+          fetch(`/api/public/battles?t=${Date.now()}`),
         ]);
         
         const idolsJson = await idolsRes.json();
