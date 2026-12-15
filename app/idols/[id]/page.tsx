@@ -39,7 +39,7 @@ export default function IdolDetailPage() {
   useEffect(() => {
     async function loadRealIdol() {
       try {
-        const res = await fetch(`/api/admin/idols?t=${Date.now()}`);
+        const res = await fetch(`/api/public/idols?t=${Date.now()}`);
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
           const match = json.data.find((item: any) => item.id === id);
