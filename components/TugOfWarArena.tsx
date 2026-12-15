@@ -408,6 +408,9 @@ export default function TugOfWarArena() {
               )}
             </div>
 
+            <div className="text-[11px] font-bold text-slate-500">
+              {isFromDb ? "賽季對戰票數" : "累積聲量"}
+            </div>
             <div className="text-lg sm:text-2xl font-black text-rose-600 mb-3 font-mono">
               {formatNumber(competitorA.vote_count)} <span className="text-xs font-normal text-slate-500">票</span>
             </div>
@@ -510,6 +513,9 @@ export default function TugOfWarArena() {
               )}
             </div>
 
+            <div className="text-[11px] font-bold text-slate-500">
+              {isFromDb ? "賽季對戰票數" : "累積聲量"}
+            </div>
             <div className="text-lg sm:text-2xl font-black text-blue-600 mb-3 font-mono">
               {formatNumber(competitorB.vote_count)} <span className="text-xs font-normal text-slate-500">票</span>
             </div>
@@ -556,7 +562,7 @@ export default function TugOfWarArena() {
         <div className="space-y-2">
           <div className="flex justify-between items-center text-xs font-black">
             <span className="text-rose-600">{ratioA.toFixed(1)}%</span>
-            <span className="text-slate-400 font-medium">即時聲量佔比</span>
+            <span className="text-slate-400 font-medium">{isFromDb ? "賽季對戰佔比" : "累積聲量佔比"}</span>
             <span className="text-blue-600">{ratioB.toFixed(1)}%</span>
           </div>
 
