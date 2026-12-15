@@ -133,14 +133,14 @@ unoptimized
 <div className="min-w-0">
 <div className="text-[10px] font-bold text-rose-600">紅方陣營</div>
 <div className="text-xs font-black text-slate-900 truncate">{battle.red_name}</div>
-<div className="text-xs font-mono font-bold text-rose-600">{formatNumber(red)} 票</div>
+<div className="text-xs font-mono font-bold text-rose-600">賽季對戰票數 {formatNumber(red)} 票</div>
 </div>
 </div>
 <div className="flex items-center justify-end gap-2.5 text-right min-w-0">
 <div className="min-w-0">
 <div className="text-[10px] font-bold text-blue-600">藍方陣營</div>
 <div className="text-xs font-black text-slate-900 truncate">{battle.blue_name}</div>
-<div className="text-xs font-mono font-bold text-blue-600">{formatNumber(blue)} 票</div>
+<div className="text-xs font-mono font-bold text-blue-600">賽季對戰票數 {formatNumber(blue)} 票</div>
 </div>
 <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-blue-500 shrink-0 bg-white">
 <SafeImage
@@ -158,7 +158,7 @@ unoptimized
 <div className="space-y-1">
 <div className="flex justify-between text-[11px] font-mono font-bold">
 <span className="text-rose-600">{redRatio.toFixed(1)}%</span>
-<span className="text-slate-400 font-normal">即時聲量佔比</span>
+<span className="text-slate-400 font-normal">賽季對戰佔比</span>
 <span className="text-blue-600">{blueRatio.toFixed(1)}%</span>
 </div>
 <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden flex">
@@ -174,7 +174,7 @@ unoptimized
 <span className="text-slate-700">
 {isEnded? "最終勝出": "目前領先"}：
 <span className={`font-black ${leaderSide === "red"? "text-rose-600": "text-blue-600"}`}>{leader}</span>
-<span className="text-slate-500">（領先 {formatNumber(gap)} 票，總票數 {formatNumber(total)} 票）</span>
+<span className="text-slate-500">（賽季對戰領先 {formatNumber(gap)} 票，總票數 {formatNumber(total)} 票）</span>
 </span>
 </div>
 
