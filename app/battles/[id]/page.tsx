@@ -9,7 +9,7 @@ import { Swords, ChevronLeft, Loader2 } from "lucide-react";
 
 /**
  * 戰報頁 /battles/[id]
- * 資料唯一來源：GET /api/admin/battles（Supabase battles 表）。
+ * 資料唯一來源：GET /api/public/battles（Supabase battles 表）。
  * 找不到該筆對戰時顯示查無資料，不編造任何戰報內容。
  */
 export default function BattleReportPage() {
@@ -21,7 +21,7 @@ export default function BattleReportPage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch(`/api/admin/battles?t=${Date.now()}`);
+        const res = await fetch(`/api/public/battles?t=${Date.now()}`);
         const json = await res.json();
         const list: any[] = json.success && Array.isArray(json.battles) ? json.battles : [];
         const found = list.find((b) => String(b.id) === id);
