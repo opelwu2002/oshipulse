@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function GET() {
+export async function GET(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const supabaseAdmin = getSupabaseAdminClient();
     const { data, error } = await supabaseAdmin
@@ -31,6 +34,8 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const body = await request.json();
     const { id, buyer_name, buyer_phone, buyer_address, item_name, amount, status } = body;
@@ -54,10 +59,20 @@ export async function PUT(request: Request) {
       .update(payload)
       .eq("id", id)
       .select();
-    if (error && buyer_address !== undefined && /buyer_address|column|schema cache/i.test(String(error.message || ""))) {
-      // orders 表尚無 buyer_address 欄位時，地址併入品名欄位保存
+    if (error && buyer_address !== undefined && (error.code === "PGRST204" || error.code === "42703" || /buyer_address|column|schema cache/i.test(String(error.message || "")))) {
+      // orders 表尚無 buyer_address 欄位時，地址併入品名欄位保存；
+      // 未帶 item_name 時先讀現有品名，避免覆寫掉原品名
       const addr = String(buyer_address).trim();
-      const baseItem = (updatePayload.item_name || "").replace(/｜收件地址：.*$/, "");
+      let existingItem = updatePayload.item_name || "";
+      if (!existingItem) {
+        const { data: current } = await supabaseAdmin
+          .from("orders")
+          .select("item_name")
+          .eq("id", id)
+          .maybeSingle();
+        existingItem = current?.item_name || "";
+      }
+      const baseItem = existingItem.replace(/｜收件地址：.*$/, "");
       payload = { ...updatePayload, item_name: addr ? `${baseItem}｜收件地址：${addr}` : baseItem };
       const retry = await supabaseAdmin.from("orders").update(payload).eq("id", id).select();
       data = retry.data;
@@ -79,6 +94,8 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const unauthorized = requireAdmin(request);
+  if (unauthorized) return unauthorized;
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
