@@ -606,7 +606,7 @@ export const useAppStore = create<AppState>()(
       // 🛡️ 與 Supabase 資料庫真實同步：拉取最新角色與立繪，全面過濾偽色塊
       syncIdolsFromApi: async () => {
         try {
-          const res = await fetch(`/api/admin/idols?t=${Date.now()}`);
+          const res = await fetch(`/api/public/idols?t=${Date.now()}`);
           const json = await res.json();
           if (json.success && Array.isArray(json.data) && json.data.length > 0) {
             set((state) => {
