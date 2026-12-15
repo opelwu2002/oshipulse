@@ -54,7 +54,7 @@ export default function TugOfWarArena() {
 
   const fetchLiveBattle = async () => {
     try {
-      const res = await fetch(`/api/admin/battles?t=${Date.now()}`, {
+      const res = await fetch(`/api/public/battles?t=${Date.now()}`, {
         cache: "no-store",
         headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
       });
@@ -202,13 +202,13 @@ export default function TugOfWarArena() {
         }));
 
         // 4. 背景非同步向 API 寫入 Supabase 資料庫
-        fetch("/api/admin/battles", {
-          method: "PUT",
+        fetch("/api/public/vote", {
+          method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            type: "battle",
             id: dbBattle.id,
-            vote_side: side,
-            increment: 1,
+            side,
           }),
         }).catch((err) => console.error("對決應援寫入資料庫失敗:", err));
       }
