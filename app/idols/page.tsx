@@ -158,7 +158,7 @@ export default function IdolsPage() {
                 ? todayBattle.red_name
                 : todayBattle.blue_name}
             </span>
-            （{Math.abs(Number(todayBattle.red_votes || 0) - Number(todayBattle.blue_votes || 0)).toLocaleString()} 票差距）
+            （賽季對戰票數差距 {Math.abs(Number(todayBattle.red_votes || 0) - Number(todayBattle.blue_votes || 0)).toLocaleString()} 票）
           </span>
           <span className="ml-auto font-bold text-cyber-violet shrink-0">去應援 →</span>
         </Link>
@@ -187,7 +187,7 @@ export default function IdolsPage() {
               onChange={(e) => setSortBy(e.target.value as "votes" | "debut")}
               className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-cyber-violet"
             >
-              <option value="votes">聲量票數最高</option>
+              <option value="votes">累積聲量最高</option>
               <option value="debut">出道年份最新</option>
             </select>
           </div>
