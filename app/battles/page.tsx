@@ -7,7 +7,7 @@ import BattleReport, { BattleReportData } from "@/components/BattleReport";
 import { Swords, Trophy, Loader2 } from "lucide-react";
 
 /**
- * 對戰頁：對戰清單唯一來源為 GET /api/admin/battles（Supabase battles 表），
+ * 對戰頁：對戰清單唯一來源為 GET /api/public/battles（Supabase battles 表），
  * 依 effective_status 分為進行中 / 即將開賽 / 已完賽。
  * 資料庫無對戰或載入失敗時顯示空狀態，不以靜態假資料假裝真實賽況。
  */
@@ -18,7 +18,7 @@ export default function BattlesPage() {
   useEffect(() => {
     async function loadBattles() {
       try {
-        const res = await fetch(`/api/admin/battles?t=${Date.now()}`);
+        const res = await fetch(`/api/public/battles?t=${Date.now()}`);
         const json = await res.json();
         if (json.success && Array.isArray(json.battles)) {
           setDbBattles(json.battles);
