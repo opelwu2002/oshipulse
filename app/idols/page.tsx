@@ -21,7 +21,7 @@ export default function IdolsPage() {
   useEffect(() => {
     async function loadLatestIdols() {
       try {
-        const res = await fetch(`/api/admin/idols?t=${Date.now()}`);
+        const res = await fetch(`/api/public/idols?t=${Date.now()}`);
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
           setDbIdols(json.data);
@@ -32,7 +32,7 @@ export default function IdolsPage() {
     }
     async function loadTodayBattle() {
       try {
-        const res = await fetch(`/api/admin/battles?t=${Date.now()}`);
+        const res = await fetch(`/api/public/battles?t=${Date.now()}`);
         const json = await res.json();
         if (json.success) {
           const list: any[] = Array.isArray(json.battles) ? json.battles : [];
