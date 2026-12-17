@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useAppStore } from "@/lib/store";
 import { useSiteSettings } from "@/lib/siteSettings";
+import RemittanceGuide from "@/components/RemittanceGuide";
 import { X, Copy, Check, HeartHandshake, ShieldCheck, Zap } from "lucide-react";
 
 export default function SupportDonateModal() {
@@ -81,6 +82,10 @@ export default function SupportDonateModal() {
               )}
             </button>
           </div>
+        </div>
+
+        <div className="mb-4">
+          <RemittanceGuide mode="donate" />
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-400 mb-6 bg-emerald-50 text-emerald-800 p-3 rounded-xl border border-emerald-100">
