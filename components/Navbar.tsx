@@ -26,6 +26,16 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+
+// 客服詢問：預填主旨與範本（請勿填寫密碼／驗證碼）
+const SUPPORT_MAILTO =
+  "mailto:opelwu@muse.ai?subject=" +
+  encodeURIComponent("OshiPulse 客服詢問") +
+  "&body=" +
+  encodeURIComponent(
+    "您好，我想詢問 OshiPulse 的問題：\n\n問題描述：\n\n訂單編號（如有）：\n\n發生時間／頁面：\n\n聯絡方式：\n\n※ 請勿提供密碼、驗證碼或完整付款資訊。"
+  );
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -270,6 +280,12 @@ export default function Navbar() {
           >
             關於平台
           </Link>
+          <a
+            href={SUPPORT_MAILTO}
+            className="hover:text-pink-600 transition whitespace-nowrap font-bold text-violet-700"
+          >
+            客服詢問
+          </a>
         </nav>
 
         {/* 右側操作區塊：RWD 彈性空間排版 */}
@@ -512,6 +528,26 @@ export default function Navbar() {
                     );
                   })}
                 </div>
+              </div>
+
+              {/* 客服詢問 Email 入口 */}
+              <div className="px-4 pb-2">
+                <a
+                  href={SUPPORT_MAILTO}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-between p-3 rounded-2xl border border-violet-200 bg-violet-50/70 text-violet-800 transition hover:bg-violet-50"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-xl border text-blue-600 bg-blue-50 border-blue-100 shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black">客服詢問</div>
+                      <div className="text-[10px] text-slate-500">Email：opelwu@muse.ai（附問題／訂單編號，勿填密碼）</div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </a>
               </div>
 
               {/* 實用工具與管理專區 */}
