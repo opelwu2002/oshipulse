@@ -451,6 +451,45 @@ export default function IdolDetailPage() {
         </div>
       </div>
 
+      {/* 應援前先看懂 3 件事：安心資訊 upfront，不藏口徑與求助管道 */}
+      <section className="bento-card p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <Heart className="w-5 h-5 text-cyber-rose" />
+          <h3 className="text-base font-black text-slate-900">應援 {idol.name} 前，先看懂 3 件事</h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+            <div className="text-sm font-black text-slate-900">1. 票數看的是累積聲量</div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              本頁顯示的是 {idol.name} 目前的累積聲量，用來和名人堂、對戰頁互相對照；
+              應援按鈕就在本頁上方，按下去聲量會即時反映，不用另外註冊才能看。
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+            <div className="text-sm font-black text-slate-900">2. 先應援，不用先買東西</div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              支持本命先從應援與分享開始就好；周邊商品在應援商城，想買再買，
+              結帳前請先核對商品、金額與匯款資訊，有疑問先問客服再匯款。
+            </p>
+            <Link href="/store" className="inline-flex items-center gap-1 text-xs font-bold text-cyber-rose hover:underline">
+              <span>去應援商城看看</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+            <div className="text-sm font-black text-slate-900">3. 有問題找客服</div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              訂單、匯款核對或應援疑問，請附上問題與訂單編號（如有）聯繫客服；
+              請勿提供密碼、驗證碼或完整付款資訊，我們不會向你要這些。
+            </p>
+            <Link href="/contact" className="inline-flex items-center gap-1 text-xs font-bold text-cyber-rose hover:underline">
+              <span>客服詢問</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 同場競技的其他偶像：看完本命後，順手認識同類別／同國的對手與新推 */}
       {relatedIdols.length > 0 && (
         <section className="bento-card p-6 space-y-4">
