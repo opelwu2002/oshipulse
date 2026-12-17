@@ -80,6 +80,24 @@ export default function IdolDetailPage() {
 
   const relatedProducts = products.filter((p) => p.idol_id === idol?.id);
 
+  // 詳情頁增厚：同場競技的其他偶像（同類別優先、同國次之，再依累積聲量排序）
+  // 沿用既有 store 資料，不新增 API、不更動任何票數與商品資料。
+  const relatedIdols = idols
+    .filter((i) => i.id !== idol?.id)
+    .map((i) => ({
+      idol: i,
+      score:
+        (baseIdol && i.category === baseIdol.category ? 2 : 0) +
+        (baseIdol && i.country === baseIdol.country ? 1 : 0),
+    }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (Number(b.idol.vote_count) || 0) - (Number(a.idol.vote_count) || 0)
+    )
+    .slice(0, 4)
+    .map((entry) => entry.idol);
+
   if (!idol) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
@@ -432,6 +450,81 @@ export default function IdolDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* 同場競技的其他偶像：看完本命後，順手認識同類別／同國的對手與新推 */}
+      {relatedIdols.length > 0 && (
+        <section className="bento-card p-6 space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-cyber-rose" />
+                <h3 className="text-base font-black text-slate-900">同場競技的其他偶像</h3>
+              </div>
+              <p className="text-xs text-slate-500">
+                優先推薦與 {idol.name} 同類別、同國的偶像，並依目前累積聲量排序；點進去就能看詳情、為新推應援。
+              </p>
+            </div>
+            <Link
+              href="/idols"
+              className="inline-flex items-center gap-1 text-xs font-bold text-cyber-rose hover:underline"
+            >
+              <span>看全部名人堂</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {relatedIdols.map((related: any) => {
+              const relatedCountry = getCountryBadge(related.country);
+              return (
+                <Link
+                  key={related.id}
+                  href={`/idols/${related.id}`}
+                  className="group flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-rose-200 hover:bg-rose-50/50 transition-all"
+                >
+                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden bg-slate-200 shrink-0">
+                    <SafeImage
+                      src={getIdolAvatar(related)}
+                      alt={related.name}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-black text-slate-900 truncate group-hover:text-cyber-rose transition-colors">
+                      {related.name}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {relatedCountry.flag} {relatedCountry.name} · {getCategoryBadge(related.category)}
+                    </div>
+                    <div className="flex items-center gap-1 text-[11px] font-mono font-bold text-amber-500 mt-0.5">
+                      <Heart className="w-3 h-3" />
+                      <span>{formatNumber(Number(related.vote_count) || 0)} 聲量</span>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-cyber-rose shrink-0 transition-colors" />
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Link
+              href="/battles"
+              className="px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors"
+            >
+              去看聲量對戰賽況
+            </Link>
+            <Link
+              href="/collabs"
+              className="px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors"
+            >
+              到聯名許願池提名新推
+            </Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
