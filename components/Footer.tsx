@@ -14,6 +14,16 @@ import {
   ExternalLink,
 } from "lucide-react";
 
+
+// 客服詢問：預填主旨與範本（請勿填寫密碼／驗證碼）
+const SUPPORT_MAILTO =
+  "mailto:opelwu@muse.ai?subject=" +
+  encodeURIComponent("OshiPulse 客服詢問") +
+  "&body=" +
+  encodeURIComponent(
+    "您好，我想詢問 OshiPulse 的問題：\n\n問題描述：\n\n訂單編號（如有）：\n\n發生時間／頁面：\n\n聯絡方式：\n\n※ 請勿提供密碼、驗證碼或完整付款資訊。"
+  );
+
 export default function Footer() {
   const { openDonateModal } = useAppStore();
   const siteSettings = useSiteSettings();
@@ -43,6 +53,13 @@ export default function Footer() {
                 <HeartHandshake className="w-4 h-4 text-pink-500" />
                 <span>伺服器能量補給贊助</span>
               </button>
+              <a
+                href={SUPPORT_MAILTO}
+                className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 rounded-full transition-all shadow-sm"
+              >
+                <Mail className="w-4 h-4 text-violet-500" />
+                <span>客服詢問</span>
+              </a>
             </div>
           </div>
 
@@ -108,8 +125,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-cyber-violet transition-colors">
-                  偶像入駐提案與商務諮詢
+                  偶像入駐提案與商務諮詢（留言表單）
                 </Link>
+              </li>
+              <li>
+                <a href={SUPPORT_MAILTO} className="font-bold text-violet-700 hover:text-cyber-violet transition-colors">
+                  客服詢問（Email：opelwu@muse.ai）
+                </a>
+                <span className="block text-[11px] text-slate-400 mt-0.5">來信請附問題與訂單編號（如有），請勿提供密碼或驗證碼。</span>
               </li>
             </ul>
           </div>
