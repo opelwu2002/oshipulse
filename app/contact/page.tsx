@@ -142,6 +142,10 @@ export default function ContactPage() {
             <p className="text-[11px] text-slate-500 leading-relaxed">
               也可直接寄信至 opelwu@muse.ai，主旨預填「OshiPulse 客服詢問」；請附問題描述與訂單編號（如有），請勿提供密碼、驗證碼或完整付款資訊。或使用右側留言表單，系統將於收到後 24 小時內指派專人與您聯繫。
             </p>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              我們回覆時會先接住您的困擾、說清目前狀況，再給您清楚的下一步；涉及退款、價格、個人資料或客訴，
+              會轉交負責人親自確認，不會先承諾處理結果。
+            </p>
           </div>
         </div>
 
