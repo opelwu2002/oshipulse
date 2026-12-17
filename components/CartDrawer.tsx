@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import SafeImage from "@/components/SafeImage";
+import RemittanceGuide from "@/components/RemittanceGuide";
 import { useAppStore } from "@/lib/store";
 import { formatCurrency } from "@/lib/utils";
 import { MASCOT_QUOTES } from "@/lib/mascotQuotes";
@@ -111,6 +112,7 @@ export default function CartDrawer() {
                     訂單編號：{orderId}
                   </p>
                 )}
+                <RemittanceGuide mode="order" />
                 <button
                   onClick={() => {
                     setCheckoutSuccess(false);
@@ -232,6 +234,12 @@ export default function CartDrawer() {
                   </p>
                 )}
               </div>
+
+              <p className="text-[11px] text-slate-500 leading-relaxed bg-white border border-slate-200 rounded-xl px-3 py-2">
+                先說清楚：送出訂單不等於已付款，現在不會扣款。訂單狀態為「待付款聯絡」，
+                我們會以電話核對金額、付款方式與出貨；若採匯款，請依客服提供的資訊核對銀行、戶名、帳號與金額後再匯，
+                有疑問先透過客服詢問（/contact）或 opelwu@muse.ai 聯絡，不要先匯。
+              </p>
 
               <button
                 onClick={handleCheckout}
