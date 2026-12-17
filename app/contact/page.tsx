@@ -15,6 +15,16 @@ import {
   Sparkles,
 } from "lucide-react";
 
+
+// 客服詢問：預填主旨與範本（請勿填寫密碼／驗證碼）
+const SUPPORT_MAILTO =
+  "mailto:opelwu@muse.ai?subject=" +
+  encodeURIComponent("OshiPulse 客服詢問") +
+  "&body=" +
+  encodeURIComponent(
+    "您好，我想詢問 OshiPulse 的問題：\n\n問題描述：\n\n訂單編號（如有）：\n\n發生時間／頁面：\n\n聯絡方式：\n\n※ 請勿提供密碼、驗證碼或完整付款資訊。"
+  );
+
 export default function ContactPage() {
   const { addContactMessage } = useAppStore();
   const siteSettings = useSiteSettings();
@@ -121,8 +131,17 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 text-[11px] text-slate-400 leading-relaxed">
-            系統將於收到信件後 24 小時內指派專人與您聯繫。
+          <div className="pt-4 border-t border-slate-100 space-y-3">
+            <a
+              href={SUPPORT_MAILTO}
+              className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-black transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              <span>客服詢問（Email）</span>
+            </a>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              也可直接寄信至 opelwu@muse.ai，主旨預填「OshiPulse 客服詢問」；請附問題描述與訂單編號（如有），請勿提供密碼、驗證碼或完整付款資訊。或使用右側留言表單，系統將於收到後 24 小時內指派專人與您聯繫。
+            </p>
           </div>
         </div>
 
