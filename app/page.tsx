@@ -328,6 +328,27 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* 新手應援三步驟 */}
+      <section className="bento-card p-6 sm:p-8 space-y-4">
+        <h2 className="text-xl font-black text-slate-900">第一次來？新手應援三步驟</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {n:'1',t:'選你的推',d:'到偶像名人堂找你喜歡的偶像，點進去看聲量與對戰。',h:'/idols',c:'去名人堂'},
+            {n:'2',t:'投下應援票',d:'在今日對戰或偶像頁按應援，票數即時更新，免費就能參與。',h:'#tug-of-war-arena',c:'看今日對戰'},
+            {n:'3',t:'每天回來修煉',d:'完成每日應援任務累積參與，許願池許下聯名願望。',h:'#mission-center',c:'今日修煉所'},
+          ].map((x)=>(
+            <article key={x.n} className="bg-rose-50/60 border border-rose-100 rounded-2xl p-5 space-y-2">
+              <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-rose-500 text-white font-black">{x.n}</span>
+              <h3 className="font-black text-slate-900">{x.t}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{x.d}</p>
+              <a href={x.h} className="text-sm font-bold text-rose-500 hover:underline">{x.c} →</a>
+            </article>
+          ))}
+        </div>
+        <p className="text-sm text-slate-500">不懂怎麼玩或匯款有問題？<a href="/contact" className="font-bold text-rose-500 hover:underline">問客服</a>，我們陪你應援。</p>
+      </section>
+
       {/* 每日應援任務中心 */}
       <MissionCenter />
 
