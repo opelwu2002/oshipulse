@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { useSiteSettings } from "@/lib/siteSettings";
+import RemittanceGuide from "@/components/RemittanceGuide";
 import {
   Flame,
   ShieldCheck,
@@ -18,6 +20,7 @@ import {
 
 export default function AboutPage() {
   const { openDonateModal } = useAppStore();
+  const siteSettings = useSiteSettings();
   const [copied, setCopied] = useState(false);
 
   const handleCopyAccount = () => {
@@ -92,11 +95,11 @@ export default function AboutPage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <div className="flex justify-between items-center text-xs">
             <span className="text-slate-500">受款銀行機構</span>
-            <span className="font-bold text-slate-800">華南銀行 民生分行 (銀行代碼：008)</span>
+            <span className="font-bold text-slate-800">{siteSettings.bank_info}</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-slate-500">受款戶名</span>
-            <span className="font-bold text-slate-800">宇沛實業股份有限公司</span>
+            <span className="text-slate-500">營運法人</span>
+            <span className="font-bold text-slate-800">{siteSettings.company_name}</span>
           </div>
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
             <div>
@@ -123,6 +126,8 @@ export default function AboutPage() {
             </button>
           </div>
         </div>
+
+        <RemittanceGuide mode="donate" />
       </div>
 
       {/* 法人公司基本資訊 */}
@@ -135,19 +140,19 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600">
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">公司名稱</div>
-            <div className="font-bold text-slate-900">宇沛實業股份有限公司 (UPAY Corp.)</div>
+            <div className="font-bold text-slate-900">{siteSettings.company_name}</div>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">營業地址</div>
-            <div className="font-bold text-slate-900">台北市松山區八德路三段164號3樓之7</div>
+            <div className="font-bold text-slate-900">{siteSettings.address}</div>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">客服與聯絡電話</div>
-            <div className="font-bold text-slate-900">+886 0911-027-688</div>
+            <div className="font-bold text-slate-900">{siteSettings.phone}</div>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl space-y-1">
             <div className="font-bold text-slate-400 text-xs">官方電子信箱</div>
-            <div className="font-bold text-cyber-violet">opelwu2002@gmail.com</div>
+            <div className="font-bold text-cyber-violet">{siteSettings.email}</div>
           </div>
         </div>
 
