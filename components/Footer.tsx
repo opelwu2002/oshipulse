@@ -119,6 +119,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/cheer-message" className="hover:text-cyber-violet transition-colors">
+                  應援訊息產生器（免費）
+                </Link>
+              </li>
+              <li>
                 <Link href="/collabs" className="hover:text-cyber-violet transition-colors">
                   聯名活動與門票抽選
                 </Link>
