@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/`, lastModified, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/idols`, lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/battles`, lastModified, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/prediction`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/store`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/collabs`, lastModified, changeFrequency: "weekly", priority: 0.8 },
