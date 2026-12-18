@@ -64,6 +64,22 @@ export default function BattlesPage() {
       {/* 頂部即時擂台 */}
       <TugOfWarArena />
 
+      {/* 預測練習入口：免費、本機紀錄、點數無兌換價值 */}
+      <div className="bg-[#FDF7FA] border border-pink-100 rounded-[2rem] p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex-1 space-y-1">
+          <h2 className="text-base font-black text-slate-900">看好誰贏？先寫下你的預測</h2>
+          <p className="text-xs text-slate-500">
+            免費預測練習：記錄預測與理由，揭曉後對答案。紀錄只存本機，練習點數無兌換、現金或獎品價值，不影響應援票數。
+          </p>
+        </div>
+        <Link
+          href="/prediction"
+          className="inline-block px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-400 to-violet-400 rounded-full hover:from-pink-500 hover:to-violet-500 transition-all shadow-sm shadow-pink-300/50 whitespace-nowrap"
+        >
+          去賽季預測練習
+        </Link>
+      </div>
+
       {!loaded ? (
         <div className="py-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin" />
