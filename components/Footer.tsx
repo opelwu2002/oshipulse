@@ -124,6 +124,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/oshi-budget" className="hover:text-cyber-violet transition-colors">
+                  推活預算規劃器（免費）
+                </Link>
+              </li>
+              <li>
                 <Link href="/collabs" className="hover:text-cyber-violet transition-colors">
                   聯名活動與門票抽選
                 </Link>
