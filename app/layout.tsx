@@ -65,6 +65,7 @@ export default function RootLayout({
         <MascotWidget />
         <PersonalityQuizModal />
         <AIAssistantWidget />
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://upaycorp.kesug.com/#org\", \"name\": \"\u5b87\u6c9b\u5be6\u696d\u80a1\u4efd\u6709\u9650\u516c\u53f8\", \"url\": \"https://upaycorp.kesug.com/\", \"sameAs\": [\"https://dupe-one.vercel.app/\", \"https://omni-astrology.vercel.app/\", \"https://oshipulse.vercel.app/\", \"https://upay-buildaudit.vercel.app/\", \"https://upay-carbon-cloud.vercel.app/\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://oshipulse.vercel.app/#website\", \"name\": \"OshiPulse\", \"url\": \"https://oshipulse.vercel.app/\", \"description\": \"\u8de8\u570b\u5076\u50cf\u61c9\u63f4\u8072\u91cf\u7af6\u6280\u5e73\u53f0\uff0c\u8a18\u9304\u7c89\u7d72\u61c9\u63f4\u8207\u8072\u91cf\u699c\uff0c\u4e26\u63d0\u4f9b\u63a8\u6d3b\u9810\u7b97\u7b49\u514d\u8cbb\u5de5\u5177\u3002\", \"publisher\": {\"@id\": \"https://upaycorp.kesug.com/#org\"}, \"inLanguage\": \"zh-TW\"}]}" }} />
       </body>
     </html>
   );
