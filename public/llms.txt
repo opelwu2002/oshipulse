@@ -1,0 +1,11 @@
+# OshiPulse
+> 跨國偶像應援聲量競技平台，由宇沛實業股份有限公司營運。粉絲為喜歡的偶像應援投票、看聲量榜變化，另有推活預算規劃等免費工具。
+
+## 主要頁面
+- [首頁](https://oshipulse.vercel.app/): 聲量榜與應援入口
+- [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
+- [推活預算怎麼抓](https://oshipulse.vercel.app/oshi-budget-guide): 一年行程倒推每月額度
+- [客服詢問](https://oshipulse.vercel.app/contact): 聯絡方式
+
+## 公司
+- [宇沛實業股份有限公司官網](https://upaycorp.kesug.com/): 營運公司
