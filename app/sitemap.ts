@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/prediction`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/cheer-message`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/oshi-budget`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/oshi-budget-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/store`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/collabs`, lastModified, changeFrequency: "weekly", priority: 0.8 },
