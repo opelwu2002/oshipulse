@@ -3,6 +3,7 @@
 
 ## 主要頁面
 - [首頁](https://oshipulse.vercel.app/): 聲量榜與應援入口
+- [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
 - [推活預算怎麼抓](https://oshipulse.vercel.app/oshi-budget-guide): 一年行程倒推每月額度
 - [客服詢問](https://oshipulse.vercel.app/contact): 聯絡方式
