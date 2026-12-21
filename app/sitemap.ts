@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/battles`, lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/prediction`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/cheer-message`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/vote-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/cheer-message-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/oshi-budget`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/oshi-budget-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
