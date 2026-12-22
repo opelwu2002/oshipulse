@@ -129,6 +129,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/live-manners" className="hover:text-cyber-violet transition-colors">
+                  第一次去現場應援（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
