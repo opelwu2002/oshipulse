@@ -145,6 +145,23 @@ export default function OshiBudgetPage() {
         {notice && <p className="text-xs text-slate-600">{notice}</p>}
       </section>
 
+      <section className="rounded-3xl border border-pink-100 bg-[#FDF7FA] p-5 sm:p-6 space-y-2">
+        <h2 className="text-base font-black text-slate-900">推活預算與應援小技巧，雙週一封</h2>
+        <p className="text-sm text-slate-600">
+          <a
+            href="https://opel.kit.com/fa92f7dfe0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-pink-600 hover:underline"
+          >
+            訂閱《宇沛生活實驗室》電子報（免費）
+          </a>
+        </p>
+        <p className="text-xs text-slate-500">
+          訂閱即同意收到電子報；email 只用於寄送，不提供第三方，每封可一鍵退訂。
+        </p>
+      </section>
+
       <section className="text-xs text-slate-500 space-y-2">
         <p className="flex items-start gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
