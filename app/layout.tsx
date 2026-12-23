@@ -56,6 +56,7 @@ export default function RootLayout({
     <html lang="zh-TW" className="scroll-smooth bg-[#FFF9FB]">
       <body className="min-h-screen flex flex-col bg-[#FFF9FB] text-slate-900 font-sans antialiased selection:bg-pink-200 selection:text-pink-900">
         <Navbar />
+        <nav aria-label="回首頁導覽" className="bg-pink-50 border-b border-pink-100"><div className="max-w-6xl mx-auto px-4 py-2"><a href="/" className="text-sm font-bold text-pink-600 hover:underline">← 回首頁</a></div></nav>
         <main className="flex-1 w-full">{children}</main>
         <Footer />
         <MobileNav />
