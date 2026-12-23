@@ -139,6 +139,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/ita-bag-guide" className="hover:text-cyber-violet transition-colors">
+                  痛包怎麼裝不傷徽章（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
