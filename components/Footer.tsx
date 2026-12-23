@@ -134,6 +134,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/live-checklist" className="hover:text-cyber-violet transition-colors">
+                  第一次去演唱會要帶什麼（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
