@@ -5,6 +5,7 @@
 - [首頁](https://oshipulse.vercel.app/): 聲量榜與應援入口
 - [偶像應援票數怎麼看](https://oshipulse.vercel.app/vote-guide): 累積與期間票數分清、票差與重置的讀法
 - [第一次去現場應援要注意什麼](https://oshipulse.vercel.app/live-manners): 不擋視線、不危及安全的現場禮儀
+- [第一次去演唱會要帶什麼](https://oshipulse.vercel.app/live-checklist): 四類打包清單，必需品放隨身小包
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
