@@ -149,6 +149,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/acrylic-stand-guide" className="hover:text-cyber-violet transition-colors">
+                  壓克力立牌怎麼帶出門不刮傷（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
