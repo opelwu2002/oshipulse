@@ -7,6 +7,7 @@
 - [第一次去現場應援要注意什麼](https://oshipulse.vercel.app/live-manners): 不擋視線、不危及安全的現場禮儀
 - [第一次去演唱會要帶什麼](https://oshipulse.vercel.app/live-checklist): 四類打包清單，必需品放隨身小包
 - [痛包怎麼裝不傷徽章](https://oshipulse.vercel.app/ita-bag-guide): 量窗、紙上試排、別針刺土台不刺包
+- [小卡交換怎麼寄不傷卡](https://oshipulse.vercel.app/photocard-trade-guide): 卡套、硬卡套、防水、硬紙板四層與寄前拍照
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
