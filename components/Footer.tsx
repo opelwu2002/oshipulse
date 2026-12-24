@@ -144,6 +144,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/photocard-trade-guide" className="hover:text-cyber-violet transition-colors">
+                  小卡交換怎麼寄不傷卡（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
