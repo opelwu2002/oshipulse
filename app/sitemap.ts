@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/live-checklist`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/ita-bag-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/photocard-trade-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/acrylic-stand-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/goods-storage`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/cheer-message-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/oshi-budget`, lastModified, changeFrequency: "weekly", priority: 0.8 },
