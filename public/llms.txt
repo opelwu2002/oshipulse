@@ -10,6 +10,7 @@
 - [小卡交換怎麼寄不傷卡](https://oshipulse.vercel.app/photocard-trade-guide): 卡套、硬卡套、防水、硬紙板四層與寄前拍照
 - [壓克力立牌怎麼帶出門不刮傷](https://oshipulse.vercel.app/acrylic-stand-guide): 依用途選盒、先量高寬厚、盒內固定不晃、底座分開放
 - [粉絲信怎麼寫才不被退回](https://oshipulse.vercel.app/fan-letter-guide): 先查官方收件規則、四段構成、不要求回覆
+- [推的娃娃怎麼帶出門不弄髒、不掉](https://oshipulse.vercel.app/plush-carry-guide): 先量高寬厚、依目的選包、雙環防掉、拍照墊布、回家檢查洗前看標籤
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
