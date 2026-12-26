@@ -159,6 +159,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/plush-carry-guide" className="hover:text-cyber-violet transition-colors">
+                  推的娃娃怎麼帶出門不弄髒、不掉（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
