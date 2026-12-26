@@ -9,6 +9,7 @@ import MissionCenter from "@/components/MissionCenter";
 import TugOfWarArena from "@/components/TugOfWarArena";
 import { MobileMascotInline } from "@/components/MascotWidget";
 import VoteButton from "@/components/VoteButton";
+import HomeFaq from "@/components/HomeFaq";
 import {
   formatNumber,
   formatCurrency,
@@ -923,6 +924,8 @@ export default function HomePage() {
           </div>
         )}
       </section>
+
+      <HomeFaq />
 
       {/* 伺服器能量贊助快速橫幅 (宇沛實業與華南銀行) */}
       <section className="bento-card p-6 sm:p-8 bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 border-purple-100 flex flex-col sm:flex-row items-center justify-between gap-6">
