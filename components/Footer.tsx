@@ -169,6 +169,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/penlight-battery-guide" className="hover:text-cyber-violet transition-colors">
+                  應援手燈電池怎麼準備才不熄（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
