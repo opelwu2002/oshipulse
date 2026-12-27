@@ -164,6 +164,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/uchiwa-guide" className="hover:text-cyber-violet transition-colors">
+                  應援扇怎麼作、怎麼拿才不擋人（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
