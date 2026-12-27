@@ -12,6 +12,7 @@
 - [粉絲信怎麼寫才不被退回](https://oshipulse.vercel.app/fan-letter-guide): 先查官方收件規則、四段構成、不要求回覆
 - [推的娃娃怎麼帶出門不弄髒、不掉](https://oshipulse.vercel.app/plush-carry-guide): 先量高寬厚、依目的選包、雙環防掉、拍照墊布、回家檢查洗前看標籤
 - [應援扇怎麼作、怎麼拿才不擋人](https://oshipulse.vercel.app/uchiwa-guide): 先查主辦尺寸與素材規定、正面名字背面短請求、粗字描邊、胸口高度
+- [應援手燈電池怎麼準備才不熄](https://oshipulse.vercel.app/penlight-battery-guide): 前一晚整組換新、不新舊混用、備品成套、回家拔電池防漏液
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
