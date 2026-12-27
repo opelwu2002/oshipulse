@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/acrylic-stand-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/fan-letter-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/plush-carry-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/uchiwa-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/goods-storage`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/cheer-message-guide`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/oshi-budget`, lastModified, changeFrequency: "weekly", priority: 0.8 },
