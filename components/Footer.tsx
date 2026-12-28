@@ -179,6 +179,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/live-earplug-guide" className="hover:text-cyber-violet transition-colors">
+                  演唱會耳塞怎麼選（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
