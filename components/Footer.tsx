@@ -174,6 +174,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/badge-storage-guide" className="hover:text-cyber-violet transition-colors">
+                  徽章怎麼保存才不生鏽、不刮傷（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
