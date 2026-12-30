@@ -17,6 +17,7 @@
 - [演唱會耳塞怎麼選才不悶、又護耳](https://oshipulse.vercel.app/live-earplug-guide): 音樂用均勻降音量、減音約15至20dB、尺寸密合先在家試、耳鳴不退就醫
 - [演唱會雙眼鏡怎麼選](https://oshipulse.vercel.app/live-binocular-guide): 依座位選8至10倍、12倍以上配防振、戴眼鏡眼點距離15mm以上
 - [演唱會彩帶怎麼保存才不折、不褪色](https://oshipulse.vercel.app/silver-tape-guide): 散場鬆鬆捲、尾端折進圈內不用膠帶、進有蓋小圓盒、避光避熱避潮
+- [演唱會行李怎麼寄才不耽誤入場](https://oshipulse.vercel.app/live-locker-guide): 站席集合前先寄、指定座位入場後再寄，必需品留手邊、拍櫃號位置
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
