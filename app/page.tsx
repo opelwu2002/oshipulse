@@ -834,10 +834,10 @@ export default function HomePage() {
                 Pledging Status
               </span>
               <h3 className="text-base font-black text-slate-900 mb-1">
-                目前尚無進行中的應援許願池
+                許願池還沒有願望
               </h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                管理員尚未開啟新一期的偶像聯名集氣願望，敬請期待下一輪企劃公布！
+                想支持的偶像還不在榜上？先提名，讓更多人看見她。
               </p>
             </div>
             <div className="pt-4 border-t border-slate-100 w-full flex items-center justify-center">
@@ -845,9 +845,10 @@ export default function HomePage() {
                 href="/collabs"
                 className="text-xs font-bold text-cyber-rose hover:underline flex items-center gap-1"
               >
-                <span>瀏覽往期企劃專區</span>
+                <span>提名偶像</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
+              <Link href="/idols" className="ml-4 text-xs font-bold text-slate-500 hover:underline">先逛名人堂</Link>
             </div>
           </div>
         )}
@@ -906,20 +907,20 @@ export default function HomePage() {
                 Merch
               </span>
               <h3 className="text-base font-black text-slate-900 mb-1">
-                目前尚無特企周邊上架
+                商城準備中，暫無商品
               </h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                商城還在籌備中，暫時沒有可購買的商品。先到聯名許願池許願、提名你想要的偶像周邊！
+                目前沒有可購買的商品。先到名人堂為喜歡的偶像應援，有新商品會在這裡上架。
               </p>
             </div>
             <div className="pt-4 border-t border-slate-100 w-full flex items-center justify-center">
-              <Link
-                href="/store"
-                className="text-xs font-bold text-cyber-violet hover:underline flex items-center gap-1"
-              >
-                <span>前往商城專區</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex items-center gap-4">
+                <Link href="/idols" className="text-xs font-bold text-cyber-violet hover:underline flex items-center gap-1">
+                  <span>去名人堂應援</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/battles" className="text-xs font-bold text-slate-500 hover:underline">看賽季對決</Link>
+              </div>
             </div>
           </div>
         )}
