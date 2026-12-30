@@ -398,7 +398,7 @@ export const useAppStore = create<AppState>()(
             m.id === id ? { ...m, completed: true } : m
           ),
         })),
-      dailyStreak: 7,
+      dailyStreak: 0,
       hasClaimedDailyBonus: false,
       dailyGrandRewardClaimed: false,
       claimDailyGrandReward: () => {
