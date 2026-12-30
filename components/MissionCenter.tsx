@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Circle, Gift, Sparkles, Zap, Award, Flame, Volume2 } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -33,6 +34,7 @@ export default function MissionCenter() {
     claimDailyGrandReward,
     dailyGrandRewardClaimed,
     dailyStreak,
+    currentMember,
   } = useAppStore();
 
   const completedCount = dailyMissions.filter((m) => m.completed).length;
@@ -84,15 +86,22 @@ export default function MissionCenter() {
         </div>
 
         <div className="flex items-center gap-3">
-          {/* 連續打卡徽章 */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs shadow-sm">
-            <Flame className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
-            <span>已連續應援</span>
-            <span className="text-base font-black text-amber-600 font-mono">
-              {dailyStreak}
-            </span>
-            <span>天</span>
-          </div>
+          {currentMember ? (
+            <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs shadow-sm">
+              <Flame className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
+              <span>已連續應援</span>
+              <span className="text-base font-black text-amber-600 font-mono">
+                {dailyStreak}
+              </span>
+              <span>天</span>
+            </div>
+          ) : (
+            <div className="text-right space-y-1">
+              <p className="text-xs font-bold text-slate-700">登入開始累積應援紀錄</p>
+              <p className="text-[11px] text-slate-500">連續應援天數與今日進度，登入後依你的紀錄顯示。</p>
+              <Link href="/member" className="inline-block px-4 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-black hover:bg-rose-600">登入／註冊</Link>
+            </div>
+          )}
         </div>
       </div>
 
@@ -101,13 +110,13 @@ export default function MissionCenter() {
         <div className="flex items-center justify-between text-xs font-bold text-slate-600">
           <span>今日進度達成率</span>
           <span className="text-cyber-purple font-mono font-black">
-            {progressPercent}%
+            {currentMember ? `${progressPercent}%` : "登入後顯示"}
           </span>
         </div>
         <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
           <motion.div
             initial={{ width: 0 }}
-            animate={{ width: `${progressPercent}%` }}
+            animate={{ width: currentMember ? `${progressPercent}%` : "0%" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="h-full rounded-full bg-gradient-to-r from-cyber-purple via-cyber-rose to-cyber-gold"
           />
