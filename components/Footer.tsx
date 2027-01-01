@@ -214,6 +214,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/live-eticket-guide" className="hover:text-cyber-violet transition-colors">
+                  演唱會電子票打不開、手機沒電怎麼辦（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
