@@ -219,6 +219,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/live-home-guide" className="hover:text-cyber-violet transition-colors">
+                  演唱會散場怎麼回家才不擠（入門說明）
+                </Link>
+              </li>
+              <li>
                 <Link href="/goods-storage" className="hover:text-cyber-violet transition-colors">
                   推活周邊怎麼收納（入門說明）
                 </Link>
