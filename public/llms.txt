@@ -22,6 +22,7 @@
 - [推的生日應援怎麼準備](https://oshipulse.vercel.app/oshi-birthday-guide): 提前一個月倒推、不傷牆佈置、離場恢復原狀
 - [演唱會穿什麼才不累、不悶](https://oshipulse.vercel.app/live-outfit-guide): 依場地選鞋、溫差靠可脫的一層、新鞋不首穿、包分大袋與貼身小包
 - [演唱會電子票打不開、手機沒電怎麼辦](https://oshipulse.vercel.app/live-eticket-guide): 前一晚確認票面與分票、訂單編號紙本備援、到場前先顯示票面、截圖不算票
+- [演唱會散場怎麼回家才不擠](https://oshipulse.vercel.app/live-home-guide): 先定主路線與備案、末班車倒推、集合點約場外、離場時刻自己選
 - [推活周邊怎麼收納](https://oshipulse.vercel.app/goods-storage): 展示、保管、帶出門三堆與材質保護
 - [應援訊息怎麼寫](https://oshipulse.vercel.app/cheer-message-guide): 具體場景加感謝、不要求回覆的寫法與邊界
 - [推活預算規劃器](https://oshipulse.vercel.app/oshi-budget): 每月推活預算三口袋分配
